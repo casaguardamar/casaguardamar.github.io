@@ -1087,7 +1087,7 @@ function updateCarouselCaption() {
   const slides = document.querySelectorAll('#carouselTrack .carousel-slide');
   const slide = slides[carouselIndex];
   if (slide) {
-    cap.textContent = currentLang === 'fr' ? (slide.dataset.fr || slide.dataset.en) : (slide.dataset.en || '');
+    cap.textContent = slide.dataset[currentLang] || slide.dataset.en || '';
   }
 }
 function startCarouselAuto() {
@@ -1359,6 +1359,131 @@ const T = {
     pb_nights_label: (n,r,s) => `${n} nuit${n>1?'s':''} × ${r}€ (${s})`,
     pb_discount_label: (p) => `Réduction durée (-${p}%)`,
     modal_arr: "📅 Arrivée", modal_dep: "📅 Départ", modal_dur: "🌙 Durée", modal_total: "Total séjour",
+  },
+  es: {
+    nav_about: "El apartamento", nav_photos: "Fotos", nav_reviews: "Opiniones", nav_rates: "Tarifas",
+    nav_location: "Ubicación", nav_book: "Reservar",
+    hero_title: '<strong>Entre las <em>Dunas</em><br>y el <span class="med-color">Mediterráneo</span></strong>',
+    hero_sub: "Un encantador apartamento de 3 estancias con terraza y galería, a dos pasos de las dunas de Guardamar y del mar. Sol, confort y tranquilidad.",
+    hero_cta1: "Consultar disponibilidad", hero_cta2: "Descubrir",
+    stat_rooms: "Estancias", stat_guests: "Personas máx.", stat_forest: "De la reserva natural de las dunas",
+    qb_label: "Búsqueda rápida →", qb_arrival: "Llegada", qb_departure: "Salida", qb_guests: "Viajeros", qb_search: "Buscar",
+    about_label: "El apartamento",
+    about_title: 'Autenticidad histórica &amp; dulzura del <em><span class="med-color-dark">Mediterráneo</span></em>',
+    about_p1: 'Bienvenido a <strong>Casa Guardamar</strong>, un apartamento luminoso y cuidadosamente amueblado en la 3ª planta (con ascensor) de una residencia tranquila en Guardamar del Segura, en la Costa Blanca. A pocos pasos de la magnífica reserva natural de las dunas de Guardamar y de sus playas de arena fina, es la dirección ideal para una estancia realmente reparadora.',
+    about_p2: 'El apartamento dispone de <strong>3 estancias amplias</strong>, una <strong>terraza delantera</strong> bañada de sol para desayunar al aire libre y una <strong>galería trasera</strong> resguardada de la brisa para veladas serenas. Cada detalle se ha cuidado con un espíritu mediterráneo y acogedor.',
+    about_p3: 'Idealmente situado entre la playa, los comercios y el animado centro de Guardamar, todo queda a mano, tanto si viaja en familia (hasta 4 adultos + 2 niños) como entre amigos.',
+    hl1_title: "3 estancias", hl1_desc: "Salón, 2 dormitorios, cocina equipada",
+    hl2_title: "Doble exterior", hl2_desc: "Terraza delantera + galería trasera",
+    hl3_title: "6 plazas", hl3_desc: "1 cama doble, 2 camas individuales, 1 sofá cama",
+    hl4_title: "Acceso al mar", hl4_desc: "Playa a 8 min a pie",
+    gallery_label: "Fotos", gallery_title: 'Descubra el apartamento en <em>imágenes</em>',
+    gal1: "Salón / Estar", gal2: "Estar y entrada", gal3: "Salón", gal4: "Cocina equipada", gal5: "Cocina y rincón bar",
+    gal6: "Dormitorio principal, cama doble", gal7: "Dormitorio principal, otra vista", gal8: "Segundo dormitorio, 2 camas individuales", gal9: "Cuarto de baño", gal10: "Galería cerrada", gal11: "Terraza privada",
+    gallery_hint: "📷 Fotos reales del apartamento, sin retoques: lo que ve es lo que tendrá.",
+    reviews_label: "Opiniones", reviews_title: 'Lo que dicen nuestros <em>viajeros</em>', reviews_tagline: "Confort, ubicación &amp; limpieza, unánimemente elogiados por nuestros huéspedes",
+    disc_label: "Descubrir", disc_title: 'Guardamar y la Costa Blanca en <em>imágenes</em>',
+    amenities_label: "Equipamiento", amenities_title: 'Todo el <em>confort</em> para su estancia',
+    am1n: "Aire acondicionado", am1d: "Frío y calor en todas las estancias",
+    am2n: "Wifi de alta velocidad", am2d: "Fibra óptica, conexión ilimitada",
+    am3n: "Smart TV", am3d: "Pantalla de 55\", Smart TV · YouTube, streaming",
+    am4n: "Cocina equipada", am4d: "Horno, microondas, todo lo esencial",
+    am5n: "Lavadora", am5d: "Lavadora en el apartamento",
+    am6n: "Ascensor", am6d: "Ascensor hasta la 3ª planta",
+    am10n: "Sábanas y toallas", am10d: "Incluidas a la llegada",
+    am7n: "Terraza y galería", am7d: "Dos espacios exteriores privados",
+    am8n: "Cuarto de baño", am8d: "Bañera, secador incluido",
+    am9n: "Llegada autónoma", am9d: "Caja de seguridad con código, check-in flexible",
+    am11n: "Limpieza incluida", am11d: "Limpieza de fin de estancia incluida",
+    am12n: "Aparcamiento exterior", am12d: "Aparcamiento gratuito cerca",
+    pricing_label: "Tarifas", pricing_title: 'Tarifas <em>por temporada</em> y descuentos según la duración',
+    pt_high_col: '🌞 Temporada alta', pt_midhigh_col: '🏖️ Temporada media-alta', pt_mid_col: '🌅 Temporada media', pt_low_col: '🌄 Temporada baja',
+    st1: "🌞 Temporada alta, jul / ago · desde 120 €/noche",
+    st2: "🏖️ Temporada media-alta, may / jun / sep · desde 85 €/noche",
+    st3: "🌅 Temporada media, abr / oct · desde 65 €/noche",
+    st4: "🌄 Temporada baja, nov a mar · desde 50 €/noche",
+    pt_duration: "Duración de la estancia", pt_1to6: "1 a 6 noches", pt_7to13: "7 a 13 noches",
+    pt_14to20: "14 a 20 noches", pt_21plus: "21+ noches",
+    dep_cond_title: "🔒 Fianza, condiciones de devolución", dep_cond_text: "La fianza se devuelve íntegramente en las 48h siguientes a su salida, siempre que el apartamento se entregue en buen estado general, sin daños en el mobiliario ni en el equipamiento y sin objetos que falten. La limpieza de fin de estancia está incluida en el precio. En caso de daños constatados, el importe correspondiente se deducirá antes de devolver el saldo.", cancel_cond_title: "📋 Política de cancelación", cancel_cond_text: "Con tarjeta, PayPal o transferencia, el importe total (estancia + fianza) se abona al reservar. En efectivo a la llegada, no se paga nada por adelantado. Cancelación: reembolso íntegro de la estancia hasta 14 días antes de la llegada; 50 % de la estancia entre 7 y 13 días; sin reembolso de la estancia a menos de 7 días. No presentación: sin reembolso de la estancia. La fianza, en cambio, se le devuelve siempre íntegramente en caso de cancelación, sea cual sea la fecha: la política de cancelación solo afecta a la estancia. Cambio de fechas gratuito en cualquier momento, según disponibilidad (posible diferencia de tarifa a abonar, sin reembolso si es más barato). Reembolsos tramitados en 7 días en el medio de pago inicial.",
+    pn_title: "Conviene saber:", pn_text: "Todas las tarifas son por noche, para el apartamento completo (hasta 6 personas, 4 adultos y 2 niños). Fianza reembolsable decreciente: 75€ (1–3 noches), 100€ (4–6 noches), 150€ (7–13 noches), 200€ (14–20 noches), 300€ (21+ noches / mensual). Pago con tarjeta, transferencia bancaria o efectivo. Limpieza de fin de estancia incluida. Sin gastos ocultos.",
+    badge_total_label: 'Total a pagar', badge_stay: 'Noches', badge_dep: 'Fianza', badge_dep_refund: 'reembolsable', pp_stay_lbl: '🌙 Noches', pp_dep_lbl: '🔒 Fianza', pp_pay_stay: 'Pagar las noches', pp_pay_dep: 'Pagar la fianza', pp_secure: 'Pago 100% seguro', paypal_secure: 'Protección del comprador PayPal', card_secure: 'Pago seguro con tarjeta bancaria', card_wallets: 'Apple Pay y Google Pay aceptados si su dispositivo los ofrece', pp_done_btn: '✅ Pago realizado, enviar mi solicitud', pp_done_paypal: '📩 He pagado con PayPal, enviar mi solicitud',
+    booking_label: "Reserva", booking_title: 'Reserve su <em>estancia</em>',
+    leg_selected: "Seleccionado", leg_range: "En el rango", leg_booked: "No disponible", leg_avail: "Disponible", tap_hint: "Toque para ampliar", leg_high: "Temporada alta", leg_midhigh: "Temporada media-alta", leg_mid: "Temporada media", leg_low: "Temporada baja",
+    bf_title: "Su reserva", bf_arrival: "Llegada", bf_departure: "Salida", bf_guests: "Viajeros",
+    pb_total: "TOTAL ESTANCIA", pb_deposit_refund: "🔒 Fianza reembolsable", pb_pay_now: "Total a pagar ahora", pb_detail_label: "Detalle del precio", pb_deposit_note: "Devuelta en 48h tras la salida si no hay daños",
+    di_title: "Reserva en 1 pago:", di_step1: "1. Abone el total (estancia + fianza) → fechas bloqueadas al recibirlo", di_step2: "2. Fianza devuelta en 48h tras la salida",
+    trust_ssl: "Pago seguro SSL", trust_host: "Anfitrión particular", trust_direct: "Reserva directa, sin comisión",
+    book_btn_default: "Seleccione sus fechas para reservar", booking_security: "🔒 Tarjeta · Transferencia · Efectivo · Pago seguro",
+    loc_label: "Ubicación", loc_title: 'En el corazón de <em>Guardamar del Segura</em>',
+    loc1: "Reserva natural de las dunas de Guardamar", loc1d: "50 m",
+    loc2: "Playa de arena", loc2d: "8 min a pie",
+    loc3: "Supermercado", loc3d: "1 min a pie",
+    loc4: "Restaurantes y bares", loc4d: "2 min a pie",
+    loc_pharm: "Farmacia", loc_pharmd: "2 min a pie",
+    loc5: "Marina de Guardamar", loc5d: "15 min a pie",
+    loc6: "Aeropuerto de Alicante (ALC)", loc6d: "30 min en coche",
+    loc7: "Estación de Alicante", loc7d: "35 min en coche",
+    loc8: "Torrevieja", loc8d: "15 min en coche",
+    rules_label: "A tener en cuenta", rules_title: 'Normas e <em>información práctica</em>',
+    r1_title: "🕐 Check-in / Check-out", r1_1: "Llegada a partir de las 15:00", r1_2: "Salida antes de las 12:00 (mediodía)", r1_3: "Llegada autónoma con caja de código", r1_4: "Horarios flexibles bajo petición",
+    r2_title: "📋 Normas de la casa", r2_1: "No fumadores (interior)", r2_2: "Máximo 6 personas", r2_3: "No se admiten animales", r2_4: "Fiestas no permitidas", r2_5: "Respeto al vecindario después de las 22h",
+    r3_title: "💳 Cancelación", r3_1: "Reembolso íntegro hasta 14 días antes", r3_2: "50% reembolsado entre 7 y 13 días", r3_3: "No reembolsable a menos de 7 días", r3_4: "Fianza devuelta en 48h",
+    footer_desc: "Apartamento con encanto en alquiler turístico en Guardamar del Segura, Costa Blanca, España. Entre la reserva natural de las dunas de Guardamar y el Mediterráneo, le espera una estancia excepcional.",
+    footer_nav: "Navegación", footer_contact: "Contacto", footer_legal: "Aviso legal", footer_privacy: "Política de privacidad", footer_email: "Escríbanos",
+    footer_made: "Hecho con ❤️ para una estancia inolvidable",
+    ms1_title: "Sus datos", ms1_sub: "Paso 1 de 3, datos del viajero",
+    mstep1: "1. Datos", mstep2: "2. Pago", mstep3: "3. Confirmación", mstep1_done: "✓ Datos",
+    ms1_btn: "Ir al pago →",
+    ms2_title: "Pago y reserva", ms2_sub: "Paso 2 de 3, pago",
+    dep_label: "Pago total al reservar, estancia confirmada de inmediato (fianza reembolsable)",
+    mf_first: "Nombre", mf_last: "Apellidos", mf_email: "Email", mf_phone: "Teléfono",
+    mf_msg: "Mensaje al propietario (opcional)", mf_card: "Número de tarjeta", mf_exp: "Caducidad", mf_cardname: "Nombre en la tarjeta", consent_text: "Acepto que mis datos se utilicen para tramitar mi solicitud de reserva.", consent_link: "Política de privacidad",
+    sec_text: 'Pago seguro. Abona el importe total (estancia + fianza) al reservar. Sus fechas quedan bloqueadas al recibir el pago y su estancia se le confirma entonces por email. La fianza se devuelve íntegramente en 48h tras su salida si no se constata ningún daño.',
+    ms2_btn: "💳 Pagar y confirmar", ms_back: "← Volver",
+    ms3_title: "¡Solicitud registrada!", ms3_msg: "Gracias. Hemos recibido su solicitud de reserva. Sus fechas solo quedan bloqueadas al recibir su pago; su estancia se le confirmará entonces por email, normalmente en unas horas.",
+    ref_num: "Número de reserva:", ref_dates: "Fechas:", ref_dep: "Fianza (incluida):", ref_method: "Medio de pago:", ref_bal: "Total a pagar:",
+    ms3_note: "El propietario se pondrá en contacto con usted próximamente para confirmar los detalles de acceso.", ms3_close: "Perfecto, cerrar",
+    wa_tooltip: "Contactar por WhatsApp",
+    pay_method_label: "Elija su medio de pago",
+    pay_card: "Tarjeta", pay_paypal: "PayPal", pay_transfer: "Transferencia bancaria", pay_cash: "Efectivo a la llegada",
+    pp_pay_total: "Pagar ahora",
+    pp_pay_paypal_card: "Pagar con tarjeta",
+    pp_pay_revolut: "Pagar con tarjeta bancaria",
+    pp_or: "o",
+    pp_waiting_card: "Realice primero el pago",
+    pp_total_lbl: "Total a pagar (estancia + fianza)",
+    card_info: "Pague con tarjeta bancaria, o con Apple Pay y Google Pay si su dispositivo los ofrece. Sin cuenta, sin registro.",
+    paypal_info: "Pagar con su cuenta PayPal. Se requiere una cuenta PayPal.",
+    transfer_on_request: "Transferencia bancaria posible bajo petición para estancias largas: escríbanos por WhatsApp.",
+    transfer_bank: "Banco", transfer_ref: "Referencia",
+    tr_amount_lbl: "Importe exacto a transferir",
+    tr_how: "Cómo funciona:",
+    tr_s1: "Usted valida esta solicitud más abajo.",
+    tr_s2: "Recibe de inmediato por email un enlace seguro a nuestros datos bancarios y su referencia.",
+    tr_s3: "Realiza la transferencia indicando esa referencia. Sus fechas quedan bloqueadas al recibirla.",
+    sec_transfer: "Sus fechas solo quedan bloqueadas al recibir la transferencia. Su estancia se le confirma entonces por email. La fianza se devuelve íntegramente en 48h tras su salida si no se constata ningún daño, y se restituye en su totalidad en caso de cancelación.",
+    sec_cash: "No se abona nada al reservar: paga la totalidad en efectivo a la llegada. Su solicitud queda preconfirmada; la confirmación definitiva se da a la llegada, al recibir el pago. La fianza se devuelve a la salida si no se constata ningún daño.",
+    transfer_howto: "Los datos bancarios y el importe exacto se le envían en cuanto envíe esta solicitud, por email o por WhatsApp. Sus fechas solo quedan bloqueadas al recibir la transferencia.",
+    transfer_wa: "¿Alguna pregunta? Escríbanos por WhatsApp",
+    transfer_fraud: "Nunca modificamos nuestros datos bancarios por email. Si recibe un mensaje pidiéndole transferir a otra cuenta, no pague y compruébelo con nosotros por WhatsApp.", transfer_confirm_text: "Confirmo que realizaré la transferencia en 48 h utilizando mi número de reserva. Mis fechas solo quedan bloqueadas al recibir el pago.", transfer_note: "Utilice su número de reserva como concepto de la transferencia. Estancia confirmada al recibirla.", transfer_pending: "Comunicado tras la confirmación",
+    cash_info: "Pago en efectivo a la llegada.",
+    cash_limit: "La ley española limita los pagos en efectivo a 1 000 € cuando una de las partes es un profesional. Su total supera ese límite: el efectivo no está disponible para esta estancia. Elija tarjeta, PayPal o transferencia.",
+    cash_limit_short: "⚠️ La ley española limita el efectivo a 1 000 €. Elija otro medio.", cash_how: "Cómo funciona:", cash_step1: "Confirma su solicitud más abajo y recibimos sus datos.", cash_step2: "Le enviamos una preconfirmación por email con el importe total.", cash_step3: "A la llegada, paga la totalidad en efectivo al propietario (estancia + fianza reembolsable).", cash_note: "Reserva solo preconfirmada. La confirmación definitiva se da a la llegada, al recibir el pago.",
+    cash_wa: "Contactar por WhatsApp",
+    ai_name: "Asistente Casa", ai_status: "Suele responder al instante",
+    ai_welcome: "👋 ¡Hola! Soy el asistente virtual de Casa Guardamar. Puedo responder a sus preguntas sobre el apartamento, la disponibilidad, las tarifas, la ubicación y mucho más. ¿En qué puedo ayudarle?",
+    ai_q1: "¿Tarifas?", ai_q2: "¿Distancia a la playa?", ai_q3: "¿Hora de llegada?", ai_q4: "¿Se admiten animales?",
+    cal_months: ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],
+    cal_days: ['Lu','Ma','Mi','Ju','Vi','Sá','Do'],
+    season_high: '🌞 Temporada alta', season_midhigh: '🏖️ Temporada media-alta', season_mid: '🌅 Temporada media', season_low: '🌄 Temporada baja',
+    toast_conflict: "⚠️ Este rango contiene fechas no disponibles. Elija otras fechas.",
+    toast_fill: "⚠️ Indique su nombre y su email.", toast_email: "⚠️ Email no válido.",
+    toast_card: "⚠️ Número de tarjeta incompleto.", toast_exp: "⚠️ Fecha de caducidad no válida.", toast_cvc: "⚠️ CVC no válido.",
+    toast_processing: "⏳ Procesando...", toast_confirmed: "✅ ¡Solicitud registrada! Email enviado.",
+    btn_book_nights: (n,dep) => `Reservar ${n} noche${n>1?'s':''}`,
+    pb_nights_label: (n,r,s) => `${n} noche${n>1?'s':''} × ${r}€ (${s})`,
+    pb_discount_label: (p) => `Descuento por duración (-${p}%)`,
+    modal_arr: "📅 Llegada", modal_dep: "📅 Salida", modal_dur: "🌙 Duración", modal_total: "Total estancia",
   }
 };
 
@@ -1370,7 +1495,9 @@ let currentLang = (function () {
       ? navigator.languages
       : [navigator.language || navigator.userLanguage || ''];
     for (var i = 0; i < ls.length; i++) {
-      if ((ls[i] || '').toLowerCase().indexOf('fr') === 0) return 'fr';
+      var _l = (ls[i] || '').toLowerCase();
+      if (_l.indexOf('fr') === 0) return 'fr';
+      if (_l.indexOf('es') === 0 || _l.indexOf('ca') === 0) return 'es';
     }
   } catch (e) {}
   return 'en';
@@ -1382,12 +1509,22 @@ function t(key, ...args) {
   return val !== undefined ? val : (T['en'][key] || key);
 }
 
+// Textes construits dans le code, hors dictionnaire : le francais et
+// l anglais existants restent tels quels, l espagnol est ajoute a cote.
+// Sans version espagnole, on retombe sur l anglais.
+function L(fr, en, es) {
+  if (currentLang === 'fr') return fr;
+  if (currentLang === 'es') return (es !== undefined ? es : en);
+  return en;
+}
+
 function setLang(lang) {
   window.setLang = setLang; // expose globalement
   currentLang = lang;
   try { document.documentElement.lang = lang; } catch (e) {} // <html lang> suit la langue
   document.getElementById('btn-en').classList.toggle('active', lang === 'en');
   document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
+  var _bes = document.getElementById('btn-es'); if (_bes) _bes.classList.toggle('active', lang === 'es');
   applyTranslations();
 
   // Update trust payment badges language
@@ -1411,10 +1548,11 @@ function applyTranslations() {
   });
   document.querySelectorAll('[data-i18n-v]').forEach(el => {
     const vals = el.getAttribute('data-i18n-v').split('|');
-    el.textContent = currentLang === 'fr' ? (vals[1] || vals[0]) : vals[0];
+    el.textContent = currentLang === 'fr' ? (vals[1] || vals[0])
+                   : currentLang === 'es' ? (vals[2] || vals[0]) : vals[0];
   });
   const ai = document.getElementById('aiInput');
-  if (ai) ai.placeholder = currentLang === 'fr' ? 'Posez votre question...' : 'Ask me anything...';
+  if (ai) ai.placeholder = L('Posez votre question...', 'Ask me anything...', 'Escriba su pregunta...');
   try { updateWhatsappLinks(); } catch (e) {}
 }
 
@@ -1427,8 +1565,9 @@ function updateWhatsappLinks() {
   var fr = currentLang === 'fr';
   var fab = document.getElementById('wa-fab-link');
   if (fab) {
-    var msg = fr ? "Bonjour, je suis intéressé par Casa Guardamar."
-                 : "Hello, I'm interested in Casa Guardamar.";
+    var msg = L("Bonjour, je suis intéressé par Casa Guardamar.",
+                "Hello, I'm interested in Casa Guardamar.",
+                "Hola, estoy interesado en Casa Guardamar.");
     fab.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
   }
   var tw = document.getElementById('transfer-wa-link');
@@ -1437,11 +1576,13 @@ function updateWhatsappLinks() {
     var dates = (selectedStart && selectedEnd)
       ? (fmtDateShort(selectedStart) + ' - ' + fmtDateShort(selectedEnd)) : '';
     var total = currentGrandTotal();
-    var m = fr
-      ? 'Bonjour, je souhaite régler par virement ma réservation ' + ref +
-        (dates ? ' (' + dates + ')' : '') + (total ? ', ' + total + ' €' : '') + '.'
-      : 'Hello, I would like to pay by bank transfer for booking ' + ref +
-        (dates ? ' (' + dates + ')' : '') + (total ? ', €' + total : '') + '.';
+    var m = L(
+        'Bonjour, je souhaite régler par virement ma réservation ' + ref +
+        (dates ? ' (' + dates + ')' : '') + (total ? ', ' + total + ' €' : '') + '.',
+        'Hello, I would like to pay by bank transfer for booking ' + ref +
+        (dates ? ' (' + dates + ')' : '') + (total ? ', €' + total : '') + '.',
+        'Hola, quisiera pagar por transferencia mi reserva ' + ref +
+        (dates ? ' (' + dates + ')' : '') + (total ? ', ' + total + ' €' : '') + '.');
     tw.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(m);
   }
 }
@@ -1454,6 +1595,8 @@ function updateWhatsappLinks() {
       var be = document.getElementById('btn-en'), bf = document.getElementById('btn-fr');
       if (be) be.classList.toggle('active', currentLang === 'en');
       if (bf) bf.classList.toggle('active', currentLang === 'fr');
+      var bs = document.getElementById('btn-es');
+      if (bs) bs.classList.toggle('active', currentLang === 'es');
       applyTranslations();
     } catch (e) {}
   }
@@ -1508,10 +1651,10 @@ function unavailableMessage(startIso, nights) {
   var fr = currentLang === 'fr';
   var msg = (nights > 1)
     ? t('toast_conflict')
-    : (fr ? '⚠️ Cette date n\'est pas disponible.' : '⚠️ This date is not available.');
+    : L('⚠️ Cette date n\'est pas disponible.', '⚠️ This date is not available.', '⚠️ Esta fecha no está disponible.');
   var alt = nextFreeRange(startIso, nights);
   if (alt) {
-    msg += (fr ? ' Prochaine période libre : ' : ' Next available: ')
+    msg += L(' Prochaine période libre : ', ' Next available: ', ' Próximo periodo libre: ')
       + fmtDateShort(fromStr(alt.start)) + ' → ' + fmtDateShort(fromStr(alt.end));
   }
   return msg;
@@ -1564,10 +1707,10 @@ function fromStr(s) { const [y,m,d] = s.split('-'); return new Date(y,m-1,d); }
 function addDays(d, n) { const r = new Date(d); r.setDate(r.getDate()+n); return r; }
 function diffDays(a, b) { return Math.round((b-a)/86400000); }
 function fmtDate(d) {
-  return d.toLocaleDateString(currentLang === 'fr' ? 'fr-FR' : 'en-GB', {day:'2-digit', month:'long', year:'numeric'});
+  return d.toLocaleDateString(currentLang === 'fr' ? 'fr-FR' : currentLang === 'es' ? 'es-ES' : 'en-GB', {day:'2-digit', month:'long', year:'numeric'});
 }
 function fmtDateShort(d) {
-  return d.toLocaleDateString(currentLang === 'fr' ? 'fr-FR' : 'en-GB', {day:'2-digit', month:'short'});
+  return d.toLocaleDateString(currentLang === 'fr' ? 'fr-FR' : currentLang === 'es' ? 'es-ES' : 'en-GB', {day:'2-digit', month:'short'});
 }
 
 function init() {
@@ -1703,10 +1846,13 @@ function buildMonthGrid(year, month) {
   const MONTHS_FR = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
   const DAYS_EN   = ['Mo','Tu','We','Th','Fr','Sa','Su'];
   const DAYS_FR   = ['Lu','Ma','Me','Je','Ve','Sa','Di'];
+  const MONTHS_ES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  const DAYS_ES   = ['Lu','Ma','Mi','Ju','Vi','Sá','Do'];
 
   const isFR   = currentLang === 'fr';
-  const months = isFR ? MONTHS_FR : MONTHS_EN;
-  const days   = isFR ? DAYS_FR   : DAYS_EN;
+  const isES   = currentLang === 'es';
+  const months = isFR ? MONTHS_FR : (isES ? MONTHS_ES : MONTHS_EN);
+  const days   = isFR ? DAYS_FR   : (isES ? DAYS_ES   : DAYS_EN);
   const monthName = (months[month] || MONTHS_EN[month]) + ' ' + year;
 
   const wrap = document.createElement('div');
@@ -1797,17 +1943,17 @@ function onDayClick(e) {
     // Show departure hint
     if (hint) {
       hint.style.display = 'block';
-      hint.textContent = currentLang === 'fr'
-        ? '📅 Arrivée sélectionnée, cliquez maintenant sur votre date de départ'
-        : '📅 Arrival selected, now click your departure date';
+      hint.textContent = L('📅 Arrivée sélectionnée, cliquez maintenant sur votre date de départ',
+          '📅 Arrival selected, now click your departure date',
+          '📅 Llegada seleccionada, ahora haga clic en su fecha de salida');
     }
   } else {
     if (date <= selectedStart) {
       // Re-select arrival
       selectedStart = date; selectedEnd = null;
-      if (hint) hint.textContent = currentLang === 'fr'
-        ? '📅 Arrivée sélectionnée, cliquez maintenant sur votre date de départ'
-        : '📅 Arrival selected, now click your departure date';
+      if (hint) hint.textContent = L('📅 Arrivée sélectionnée, cliquez maintenant sur votre date de départ',
+          '📅 Arrival selected, now click your departure date',
+          '📅 Llegada seleccionada, ahora haga clic en su fecha de salida');
     } else {
       let conflict = false, cur = addDays(selectedStart, 1);
       while (toStr(cur) < dateStr) {
@@ -1856,7 +2002,7 @@ function updateBookingForm() {
     const { rate, base, season, discount } = getNightlyRate(nights, selectedStart);
     const total = nights * rate;
     const savings = nights * base - total;
-    const fmt = v => currentLang === 'fr' ? v + '€' : '€' + v;
+    const fmt = v => currentLang === 'en' ? '€' + v : v + '€';
     // Le tarif affiche ici est le tarif AVANT remise, sinon la ligne de
     // reduction juste en dessous retrancherait un montant deja retranche.
     document.getElementById('pb-nights').textContent = t('pb_nights_label', nights, base, t(SEASON_RATES[season].label_key));
@@ -1870,10 +2016,10 @@ function updateBookingForm() {
     const depositAmt = getDepositAmount(nights);
     // Set deposit amount in the refundable deposit row
     const pbDepAmtEl = document.getElementById('pb-deposit-amount');
-    if (pbDepAmtEl) pbDepAmtEl.textContent = currentLang === 'fr' ? depositAmt + '€' : '€' + depositAmt;
-        const pbDeposit = document.getElementById('pb-deposit'); if (pbDeposit) pbDeposit.textContent = currentLang === 'fr'
-      ? depositAmt + '€'
-      : '€' + depositAmt;
+    if (pbDepAmtEl) pbDepAmtEl.textContent = currentLang === 'en' ? '€' + depositAmt : depositAmt + '€';
+        const pbDeposit = document.getElementById('pb-deposit'); if (pbDeposit) pbDeposit.textContent = currentLang === 'en'
+      ? '€' + depositAmt
+      : depositAmt + '€';
     pbEl.style.display = 'block'; diEl.style.display = 'block';
     btn.disabled = false;
     btn.textContent = t('btn_book_nights', nights, depositAmt);
@@ -1894,20 +2040,20 @@ function buildSummaryHTML() {
   const savings   = baseTotal - total;
   const dep       = getDepositAmount(nights);
   const grandTotal = total + dep;
-  const fmt       = v => currentLang === 'fr' ? v + '\u20ac' : '\u20ac' + v;
+  const fmt       = v => currentLang === 'en' ? '\u20ac' + v : v + '\u20ac';
   const seasonLabel = t(SEASON_RATES[season].label_key);
   const fr = currentLang === 'fr';
   let rows = '';
-  rows += `<div class="modal-summary-row"><span>${nights} ${fr?(nights>1?'nuits':'nuit'):(nights>1?'nights':'night')} \xd7 ${fmt(base)} (${seasonLabel})</span><span>${fmt(baseTotal)}</span></div>`;
+  rows += `<div class="modal-summary-row"><span>${nights} ${L(nights>1?'nuits':'nuit', nights>1?'nights':'night', nights>1?'noches':'noche')} \xd7 ${fmt(base)} (${seasonLabel})</span><span>${fmt(baseTotal)}</span></div>`;
   if (savings > 0) {
     const pct = Math.round(discount * 100);
-    rows += `<div class="modal-summary-row" style="color:#2d7a2d"><span>${fr?`R\xe9duction \u2212${pct}%`:`Discount \u2212${pct}%`}</span><span>\u2212${fmt(savings)}</span></div>`;
+    rows += `<div class="modal-summary-row" style="color:#2d7a2d"><span>${L(`R\xe9duction \u2212${pct}%`, `Discount \u2212${pct}%`, `Descuento \u2212${pct}%`)}</span><span>\u2212${fmt(savings)}</span></div>`;
   }
-  rows += `<div class="modal-summary-row total"><span>${fr?'TOTAL S\xc9JOUR':'TOTAL STAY'}</span><span>${fmt(total)}</span></div>`;
-  rows += `<div class="modal-summary-row" style="margin-top:0.5rem;padding-top:0.5rem;border-top:1px dashed #ccc;font-size:0.8rem;color:#666"><span>\uD83D\uDD12 ${fr?'Caution remboursable':'Refundable deposit'}</span><span style="font-weight:600;color:var(--ocean-dark)">${fmt(dep)}</span></div>`;
-  rows += `<div class="modal-summary-row" style="font-size:0.74rem;color:#888;font-style:italic"><span>${fr?'Restitu\xe9e sous 48h apr\xe8s d\xe9part si aucun dommage':'Returned within 48h after check-out if no damage'}</span></div>`;
-  rows += `<div class="modal-summary-row" style="margin-top:0.6rem;padding-top:0.6rem;border-top:2.5px solid var(--ocean-dark);font-weight:800;font-size:1rem;color:var(--ocean-dark)"><span>${fr?'\uD83D\uDCB3 TOTAL \xc0 PAYER':'\uD83D\uDCB3 TOTAL TO PAY'}</span><span style="color:var(--terracotta)">${fmt(grandTotal)}</span></div>`;
-  rows += `<div class="modal-summary-row" style="font-size:0.72rem;color:#888;font-style:italic"><span>${fr?'(s\xe9jour + caution \u2014 caution remboursable)':'(stay + deposit \u2014 deposit refundable)'}</span></div>`;
+  rows += `<div class="modal-summary-row total"><span>${L('TOTAL S\xc9JOUR', 'TOTAL STAY', 'TOTAL ESTANCIA')}</span><span>${fmt(total)}</span></div>`;
+  rows += `<div class="modal-summary-row" style="margin-top:0.5rem;padding-top:0.5rem;border-top:1px dashed #ccc;font-size:0.8rem;color:#666"><span>\uD83D\uDD12 ${L('Caution remboursable', 'Refundable deposit', 'Fianza reembolsable')}</span><span style="font-weight:600;color:var(--ocean-dark)">${fmt(dep)}</span></div>`;
+  rows += `<div class="modal-summary-row" style="font-size:0.74rem;color:#888;font-style:italic"><span>${L('Restitu\xe9e sous 48h apr\xe8s d\xe9part si aucun dommage', 'Returned within 48h after check-out if no damage', 'Devuelta en 48h tras la salida si no hay da\xf1os')}</span></div>`;
+  rows += `<div class="modal-summary-row" style="margin-top:0.6rem;padding-top:0.6rem;border-top:2.5px solid var(--ocean-dark);font-weight:800;font-size:1rem;color:var(--ocean-dark)"><span>${L('\uD83D\uDCB3 TOTAL \xc0 PAYER', '\uD83D\uDCB3 TOTAL TO PAY', '\uD83D\uDCB3 TOTAL A PAGAR')}</span><span style="color:var(--terracotta)">${fmt(grandTotal)}</span></div>`;
+  rows += `<div class="modal-summary-row" style="font-size:0.72rem;color:#888;font-style:italic"><span>${L('(s\xe9jour + caution \u2014 caution remboursable)', '(stay + deposit \u2014 deposit refundable)', '(estancia + fianza \u2014 fianza reembolsable)')}</span></div>`;
   return `<div class="modal-summary">${rows}</div>`;
 }
 function updateModalSummaries() {
@@ -1919,7 +2065,7 @@ function updateModalSummaries() {
   const total = nights * rate;
   const dep   = getDepositAmount(nights);
   const grand = total + dep;
-  const fmt   = v => currentLang === 'fr' ? v + '€' : '€' + v;
+  const fmt   = v => currentLang === 'en' ? '€' + v : v + '€';
   // Bandeau TOTAL
   const gtEl = document.getElementById('modalGrandTotal'); if (gtEl) gtEl.textContent = fmt(grand);
   const saEl = document.getElementById('modalStayAmt');    if (saEl) saEl.textContent = fmt(total);
@@ -1941,7 +2087,7 @@ function updateModalSummaries() {
       _st.textContent = t(_k);
     }
     var _ta = document.getElementById('transfer-amount');
-    if (_ta) _ta.textContent = (currentLang === 'fr' ? currentGrandTotal() + '€' : '€' + currentGrandTotal());
+    if (_ta) _ta.textContent = (currentLang === 'en' ? '€' + currentGrandTotal() : currentGrandTotal() + '€');
   } catch (e) {}
   // Plafond legal especes, puis mise a jour du bouton selon la methode active
   try { applyCashLimit(); } catch(e) {}
@@ -1949,7 +2095,7 @@ function updateModalSummaries() {
 }
 function openModal() {
   paidStay = false; paidDeposit = false; serverRef = null; bookingRef = null; // reset pour chaque nouvelle réservation
-  if (!selectedStart || !selectedEnd) { showToast(currentLang==='fr'?'Sélectionnez d\'abord vos dates dans le calendrier':'Please select your dates in the calendar first'); return; }
+  if (!selectedStart || !selectedEnd) { showToast(L('Sélectionnez d\'abord vos dates dans le calendrier', 'Please select your dates in the calendar first', 'Seleccione primero sus fechas en el calendario')); return; }
   // Derniere barriere avant paiement : quel que soit le chemin emprunte, une
   // plage contenant une nuit deja prise ne doit pas ouvrir le formulaire.
   if (firstBookedNight(toStr(selectedStart), toStr(selectedEnd))) {
@@ -1982,7 +2128,7 @@ function goToStep2() {
   if (!fname || !email) { showToast(t('toast_fill')); return; }
   if (!email.includes('@')) { showToast(t('toast_email')); return; }
   const _consent = document.getElementById('m-consent');
-  if (_consent && !_consent.checked) { showToast(currentLang === 'fr' ? '⚠️ Veuillez accepter la politique de confidentialité' : '⚠️ Please accept the privacy policy'); return; }
+  if (_consent && !_consent.checked) { showToast(L('⚠️ Veuillez accepter la politique de confidentialité', '⚠️ Please accept the privacy policy', '⚠️ Acepte la política de privacidad')); return; }
   document.getElementById('m-step1').classList.remove('active');
   document.getElementById('m-step2').classList.add('active');
 }
@@ -2053,7 +2199,7 @@ function openSumupTotal() {
       win.document.write('<!doctype html><meta charset="utf-8"><title>Casa Guardamar</title>'
         + '<body style="font-family:system-ui,sans-serif;display:flex;align-items:center;'
         + 'justify-content:center;height:100vh;margin:0;color:#333">'
-        + (currentLang === 'fr' ? 'Preparation du paiement...' : 'Preparing payment...')
+        + L('Preparation du paiement...', 'Preparing payment...', 'Preparando el pago...')
         + '</body>');
     } catch (e) {}
   }
@@ -2078,9 +2224,9 @@ function openSumupTotal() {
     // Miroir sans serveur : le bouton ne peut pas AFFIRMER que le paiement a
     // eu lieu, il declare une intention. Meme logique que le chemin PayPal.
     document.querySelectorAll('.pp-confirm-btn').forEach(function (b) {
-      b.textContent = currentLang === 'fr'
-        ? "📩 J'ai payé, envoyer ma demande"
-        : "📩 I have paid, send my request";
+      b.textContent = L("📩 J'ai payé, envoyer ma demande",
+                        "📩 I have paid, send my request",
+                        "📩 He pagado, enviar mi solicitud");
     });
   }
 
@@ -2105,9 +2251,9 @@ function openSumupTotal() {
       // Dates prises entre-temps : on ne renvoie surtout pas payer.
       if (res.d && res.d.error === 'dates_unavailable') {
         if (win) win.close();
-        showToast(currentLang === 'fr'
-          ? 'Ces dates viennent d etre reservees. Merci d en choisir d autres.'
-          : 'These dates have just been booked. Please choose others.');
+        showToast(L('Ces dates viennent d etre reservees. Merci d en choisir d autres.',
+                    'These dates have just been booked. Please choose others.',
+                    'Estas fechas se acaban de reservar. Elija otras, por favor.'));
         return;
       }
       fallback();
@@ -2130,9 +2276,9 @@ function setWaitingLabel() {
     b.disabled = true;
     b.style.opacity = '0.65';
     b.style.cursor = 'wait';
-    b.textContent = currentLang === 'fr'
-      ? '⏳ En attente de la confirmation de votre paiement...'
-      : '⏳ Waiting for your payment to be confirmed...';
+    b.textContent = L('⏳ En attente de la confirmation de votre paiement...',
+                      '⏳ Waiting for your payment to be confirmed...',
+                      '⏳ Esperando la confirmación de su pago...');
   });
 }
 
@@ -2151,7 +2297,7 @@ function startPaymentWatch(ref) {
         stopPaymentWatch();
         paidStay = true; paidDeposit = true;
         checkBothPaid();
-        showToast(currentLang === 'fr' ? '✅ Paiement confirmé' : '✅ Payment confirmed');
+        showToast(L('✅ Paiement confirmé', '✅ Payment confirmed', '✅ Pago confirmado'));
         // La confirmation et les emails partent seuls : le client n a pas a
         // revenir cliquer sur un bouton pour que sa reservation existe.
         try { completeBooking(); } catch (e) {}
@@ -2173,8 +2319,8 @@ function handlePaymentReturn() {
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         showToast(d && d.paid
-          ? (currentLang === 'fr' ? '✅ Paiement confirmé, réservation enregistrée' : '✅ Payment confirmed, booking recorded')
-          : (currentLang === 'fr' ? '⏳ Paiement en cours de vérification' : '⏳ Payment being verified'));
+          ? L('✅ Paiement confirmé, réservation enregistrée', '✅ Payment confirmed, booking recorded', '✅ Pago confirmado, reserva registrada')
+          : L('⏳ Paiement en cours de vérification', '⏳ Payment being verified', '⏳ Pago en proceso de verificación'));
       })
       .catch(function () {});
   } catch (e) {}
@@ -2188,9 +2334,9 @@ function checkTransferConfirm() {
     btn.disabled = false;
     btn.style.opacity = '1';
     btn.style.cursor  = 'pointer';
-    btn.textContent   = currentLang==='fr'
-      ? '🏦 Confirmer la réservation (virement)'
-      : '🏦 Confirm booking (bank transfer)';
+    btn.textContent   = L('🏦 Confirmer la réservation (virement)',
+                          '🏦 Confirm booking (bank transfer)',
+                          '🏦 Confirmar la reserva (transferencia)');
   } else {
     btn.disabled = true;
     btn.style.opacity = '0.5';
@@ -2206,15 +2352,15 @@ function checkBothPaid() {
       btn.disabled = false;
       btn.style.background = '#1a9e5c';
       btn.style.borderColor = '#1a9e5c';
-      btn.textContent = currentLang === 'fr'
-        ? '✅ Paiement effectué, envoyer ma demande'
-        : '✅ Payment done, send my request';
+      btn.textContent = L('✅ Paiement effectué, envoyer ma demande',
+                          '✅ Payment done, send my request',
+                          '✅ Pago realizado, enviar mi solicitud');
     } else {
       // Indiquer ce qui manque
       const missing = [];
-      if (!paidStay)    missing.push(currentLang==='fr' ? 'nuitées' : 'stay');
-      if (!paidDeposit) missing.push(currentLang==='fr' ? 'caution' : 'deposit');
-      btn.textContent = (currentLang==='fr' ? '⏳ En attente : ' : '⏳ Waiting: ') + missing.join(' + ');
+      if (!paidStay)    missing.push(L('nuitées', 'stay', 'noches'));
+      if (!paidDeposit) missing.push(L('caution', 'deposit', 'fianza'));
+      btn.textContent = L('⏳ En attente : ', '⏳ Waiting: ', '⏳ En espera: ') + missing.join(' + ');
     }
   });
 }
@@ -2305,7 +2451,7 @@ function _lbInit() {
 function completeBooking() {
   // Désactiver tous les boutons confirm visibles
   ['#ms2PayBtn','.pp-confirm-btn'].forEach(sel => {
-    document.querySelectorAll(sel).forEach(b => { b.disabled = true; b.textContent = currentLang==='fr' ? '⏳ Confirmation...' : '⏳ Processing...'; });
+    document.querySelectorAll(sel).forEach(b => { b.disabled = true; b.textContent = L('⏳ Confirmation...', '⏳ Processing...', '⏳ Confirmando...'); });
   });
   // Capturer données AVANT nullification de selectedStart/End
   const _s  = selectedStart, _e = selectedEnd;
@@ -2313,7 +2459,7 @@ function completeBooking() {
   const _r  = _n > 0 ? getNightlyRate(_n, _s).rate : 0;
   const _to = _n * _r;
   const _dp = _n > 0 ? getDepositAmount(_n) : 0;
-  const _fm = v => currentLang === 'fr' ? v + '€' : '€' + v;
+  const _fm = v => currentLang === 'en' ? '€' + v : v + '€';
   const _ref = serverRef || bookingRef || ('CGM-' + Math.floor(100000 + Math.random() * 900000));
   const _fn = (document.getElementById('m-fname')||{}).value || '';
   const _ln = (document.getElementById('m-lname')||{}).value || '';
@@ -2333,7 +2479,7 @@ function completeBooking() {
       const rd = document.getElementById('ref-dates');    if (rd)  rd.textContent  = fmtDateShort(_s) + ' → ' + fmtDateShort(_e);
       const rb = document.getElementById('ref-balance');  if (rb)  rb.textContent  = _fm(_to + _dp);
       const rda = document.getElementById('ref-dep-amount'); if (rda) rda.textContent = _fm(_dp);
-      const labels = { card: currentLang==='fr'?'💳 Carte (SumUp)':'💳 Card (SumUp)', paypal:'🅿️ PayPal', transfer: currentLang==='fr'?'🏦 Virement':'🏦 Bank transfer', cash: currentLang==='fr'?'💵 Espèces':'💶 Cash' };
+      const labels = { card: L('💳 Carte (SumUp)', '💳 Card (SumUp)', '💳 Tarjeta (SumUp)'), paypal:'🅿️ PayPal', transfer: L('🏦 Virement', '🏦 Bank transfer', '🏦 Transferencia'), cash: L('💵 Espèces', '💶 Cash', '💶 Efectivo') };
       const rm = document.getElementById('ref-method-val'); if (rm) rm.textContent = labels[currentPayMethod]||'';
       // 2. Transition step2 → step3 (PRIORITÉ - fait avant tout le reste)
       document.getElementById('m-step2').classList.remove('active');
@@ -2346,7 +2492,7 @@ function completeBooking() {
       showToast(t('toast_confirmed'));
       // 4. Email (non-bloquant)
       const _gs = (document.getElementById('guestsSelect')||{}).value || '';
-      const _gsLabel = _gs ? (_gs + ' ' + (currentLang==='fr' ? 'personne' + (_gs>1?'s':'') : 'guest' + (_gs>1?'s':''))) : '';
+      const _gsLabel = _gs ? (_gs + ' ' + L('personne' + (_gs>1?'s':''), 'guest' + (_gs>1?'s':''), 'persona' + (_gs>1?'s':''))) : '';
       try { sendBookingEmail({ guestName:(_fn+' '+_ln).trim(), guestEmail:_em, guestPhone:_ph, message:_ms, ref:_ref, nights:_n, guests:_gsLabel, arrival:fmtDateShort(_s), departure:fmtDateShort(_e), totalStay:_fm(_to), deposit:_fm(_dp), grandTotal:_fm(_to+_dp), payMethod:currentPayMethod }); } catch(e) { console.warn('Email:', e); }
     } catch(err) {
       console.error('completeBooking:', err);
@@ -2406,7 +2552,7 @@ function selectPayMethod(method) {
       _st.textContent = t(_k);
     }
     var _ta = document.getElementById('transfer-amount');
-    if (_ta) _ta.textContent = (currentLang === 'fr' ? currentGrandTotal() + '€' : '€' + currentGrandTotal());
+    if (_ta) _ta.textContent = (currentLang === 'en' ? '€' + currentGrandTotal() : currentGrandTotal() + '€');
   } catch (e) {}
   ['card','paypal','transfer','cash'].forEach(m => {
     const tab  = document.getElementById('tab-' + m);
@@ -2428,9 +2574,9 @@ function selectPayMethod(method) {
     payBtn.disabled = !(_cb && _cb.checked);
     payBtn.style.opacity = (_cb && _cb.checked) ? '1' : '0.5';
     payBtn.style.cursor = (_cb && _cb.checked) ? 'pointer' : 'not-allowed';
-    payBtn.textContent = currentLang === 'fr'
-      ? '\uD83C\uDFE6 Confirmer la r\u00e9servation (virement)'
-      : '\uD83C\uDFE6 Confirm booking (bank transfer)';
+    payBtn.textContent = L('\uD83C\uDFE6 Confirmer la r\u00e9servation (virement)',
+                           '\uD83C\uDFE6 Confirm booking (bank transfer)',
+                           '\uD83C\uDFE6 Confirmar la reserva (transferencia)');
     var cbT = document.getElementById('transfer-confirm-check');
     var checkedT = cbT && cbT.checked;
     payBtn.disabled = !checkedT;
@@ -2441,9 +2587,9 @@ function selectPayMethod(method) {
     if (refEl) refEl.textContent = bookingRef;
     try { updateWhatsappLinks(); } catch (e) {}
   } else {
-    payBtn.textContent = currentLang === 'fr'
-      ? '✓ Confirmer (espèces à l\'arrivée)'
-      : '✓ Confirm (cash on arrival)';
+    payBtn.textContent = L('✓ Confirmer (espèces à l\'arrivée)',
+                           '✓ Confirm (cash on arrival)',
+                           '✓ Confirmar (efectivo a la llegada)');
     payBtn.disabled = false;
     payBtn.style.opacity = '1';
     payBtn.style.cursor  = 'pointer';
@@ -2608,10 +2754,31 @@ function callAI(userMsg) {
       { keys: ['supermarket','grocery','shop','food'], r: "Supermarket less than 1 minute walk, super convenient for daily shopping." },
       { keys: ['restaurant','bar','eat','dinner','tapas'], r: "Restaurants and bars 2 minutes walk away. Guardamar has a great selection of authentic Spanish restaurants and tapas bars." },
       { keys: ['air','ac','heating','cool','warm'], r: "Full air conditioning (heating + cooling) throughout the apartment, comfortable in summer and during cooler shoulder seasons." },
+    ],
+    es: [
+      { keys: ['hola','buenos dias','buenas','saludos','informacion'], r: "¡Hola! Soy el asistente de Casa Guardamar 🏠 Puedo responderle sobre tarifas, playa, equipamiento, check-in, fianza, descuentos y mucho más. ¿Qué desea saber?" },
+      { keys: ['piscina'], r: "No hay piscina en la residencia. En cambio, la playa de arena de Guardamar está a 8 minutos a pie atravesando la reserva natural de las dunas." },
+      { keys: ['ascensor','planta','piso','escalera'], r: "Sí, la residencia dispone de ascensor. El apartamento está en la 3ª planta." },
+      { keys: ['equipamiento','tv','cocina','lavadora','horno','wifi','aire','parking','aparcamiento','electrodomestico'], r: "Equipamiento completo: aire acondicionado frío/calor, Wi-Fi de fibra, Smart TV de 55\" (YouTube, streaming), cocina equipada (horno, microondas), lavadora, toallero eléctrico. Ascensor en la residencia. Sábanas y toallas incluidas. Llegada autónoma con caja de código. Aparcamiento exterior gratuito cerca. Limpieza de fin de estancia incluida." },
+      { keys: ['precio','tarifa','coste','noche','alquiler','cuanto','caro','cuesta','semana','reserva','reservar'], r: "Tarifas por noche: 🌞 Temporada alta (jul-ago): 120€ · 🏖️ Temporada media-alta (may/jun/sep): 85€ · 🌅 Temporada media (abr/oct): 65€ · 🌄 Temporada baja (nov-mar): 50€. Se aplican descuentos a partir de 7 noches. ¡Puede calcular el total directamente en el formulario de reserva!" },
+      { keys: ['fianza','deposito','garantia','reembolso','devolucion'], r: "La fianza es decreciente según la duración: 75€ (1–3 noches), 100€ (4–6 noches), 150€ (7–13 noches), 200€ (14–20 noches), 300€ (21+ noches). Se devuelve íntegramente en 48h tras su salida si no se constata ningún daño." },
+      { keys: ['anular','cancelar','cancelacion','anulacion','flexib'], r: "Reembolso íntegro de la estancia hasta 14 días antes de la llegada. Entre 7 y 13 días: 50% de la estancia reembolsado. Menos de 7 días: sin reembolso de la estancia. Cambio de fechas gratuito en cualquier momento, según disponibilidad. La fianza, en cambio, se le devuelve siempre íntegramente en caso de cancelación, sea cual sea la fecha, y en 48h tras la salida si no hay daños." },
+      { keys: ['playa','mar','bano','banarse','arena','distancia','lejos','minutos','acceso','pie'], r: "La playa de arena de Guardamar está a 8 minutos a pie atravesando la magnífica reserva natural de las dunas. Agua cristalina, poco concurrida fuera del verano." },
+      { keys: ['check','llegada','salida','hora','llave','codigo','entrada'], r: "Llegada posible desde las 15:00. Salida antes de las 12:00. La llegada es totalmente autónoma gracias a una caja de seguridad con código; las instrucciones se le envían antes de su estancia." },
+      { keys: ['pago','pagar','transferencia','tarjeta','efectivo','visa','mastercard'], r: "Tarjeta bancaria (Visa, Mastercard, y Apple Pay o Google Pay si su dispositivo los ofrece), PayPal, transferencia bancaria o efectivo a la llegada. El efectivo está limitado a 1 000 € por la ley española: por encima, elija otro medio. Sin recargo, sea cual sea el medio." },
+      { keys: ['descuento','semana','larga','duracion','promocion','rebaja','ahorro'], r: "Descuentos por estancia larga: -10% a partir de 7 noches · -15% desde 14 noches · -20% desde 21 noches. Se aplican automáticamente en la calculadora." },
+      { keys: ['wifi','internet','conexion','fibra'], r: "El apartamento cuenta con conexión Wi-Fi de fibra de alta velocidad, ideal para teletrabajar o ver streaming." },
+      { keys: ['limpieza','limpio','sabanas','toallas','ropa de cama'], r: "La limpieza de fin de estancia está incluida en el precio. Se le proporcionan sábanas y toallas limpias a la llegada." },
+      { keys: ['animal','perro','gato','mascota'], r: "Lo sentimos, no se admiten mascotas en este apartamento." },
+      { keys: ['capacidad','personas','maximo','habitacion','dormitorio','cama','dormir','plazas'], r: "El apartamento acoge hasta 6 personas (4 adultos + 2 niños). Camas: 1 cama doble en el dormitorio principal, 2 camas individuales en el segundo dormitorio y 1 sofá cama para 2 en el salón." },
+      { keys: ['aeropuerto','alicante','avion','vuelo'], r: "El aeropuerto de Alicante (ALC) está a solo 30 minutos en coche. Numerosos vuelos de bajo coste desde toda Europa llegan a Alicante." },
+      { keys: ['supermercado','compras','mercadona','tienda'], r: "Hay un supermercado a menos de 1 minuto a pie del apartamento, muy práctico para la compra diaria." },
+      { keys: ['restaurante','bar','comer','cenar','tapas'], r: "Restaurantes y bares a 2 minutos a pie. Guardamar ofrece una buena selección de restaurantes típicos y bares de tapas." },
+      { keys: ['clima','climatizacion','calor','frio','temperatura','calefaccion'], r: "El apartamento dispone de aire acondicionado frío/calor en todas las estancias, ideal tanto en verano como en la media temporada más fresca." },
     ]
   };
 
-  const lang = fr ? 'fr' : 'en';
+  const lang = FAQ[currentLang] ? currentLang : 'en';
   const matched = FAQ[lang].find(f => f.keys.some(k => q.includes(normalizeStr(k))));
 
   setTimeout(() => {
@@ -2619,9 +2786,10 @@ function callAI(userMsg) {
     if (matched) {
       addBotMessage(matched.r);
     } else {
-      const fallback = fr
-        ? "Je n'ai pas de réponse précise à cette question. Pour toute demande spécifique, vous pouvez nous contacter directement via WhatsApp ou utiliser le formulaire de réservation ci-dessus !"
-        : "I don't have a specific answer to that. For any particular request, feel free to contact us directly via WhatsApp or use the booking form above!";
+      const fallback = L(
+        "Je n'ai pas de réponse précise à cette question. Pour toute demande spécifique, vous pouvez nous contacter directement via WhatsApp ou utiliser le formulaire de réservation ci-dessus !",
+        "I don't have a specific answer to that. For any particular request, feel free to contact us directly via WhatsApp or use the booking form above!",
+        "No tengo una respuesta precisa a esa pregunta. Para cualquier consulta concreta, puede contactarnos directamente por WhatsApp o utilizar el formulario de reserva de arriba.");
       addBotMessage(fallback);
     }
   }, 600 + Math.random() * 400);
@@ -2661,23 +2829,26 @@ var _HOST_TPL  = `<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body 
 var _GUEST_TPL = `<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body style="margin:0;padding:20px;background:#EEE8DC;font-family:Arial,sans-serif"><table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center"><table width="600" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:10px;box-shadow:0 6px 30px rgba(0,0,0,0.1)"><tr><td><table width="100%" cellpadding="0" cellspacing="0" style="background:linear-gradient(160deg,#0F2540 0%,#1E3A5F 45%,#2D5A8E 100%);border-radius:10px 10px 0 0"><tr><td style="padding:22px 30px 18px;text-align:center"><div style="width:36px;height:1px;background:linear-gradient(90deg,transparent,#C8A840,transparent);margin:0 auto 12px"></div><div style="font-size:20px;line-height:1;margin-bottom:6px">&#127968;</div><div style="font-family:Georgia,serif;font-size:19px;font-weight:700;color:#F5E090;letter-spacing:4px;text-transform:uppercase;margin-bottom:4px">CASA GUARDAMAR</div><div style="font-family:Arial,sans-serif;font-size:9px;color:#8EB4D0;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px">Guardamar del Segura &nbsp;&bull;&nbsp; Costa Blanca &nbsp;&bull;&nbsp; Espa&ntilde;a</div><div style="width:36px;height:1px;background:linear-gradient(90deg,transparent,#C8A840,transparent);margin:0 auto 10px"></div><div style="display:inline-block;background:rgba(200,168,64,0.15);border:1px solid rgba(200,168,64,0.5);color:#E8C85A;font-family:Arial,sans-serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:4px 16px;border-radius:20px">{{BADGE}}</div></td></tr></table></td></tr><tr><td style="padding:24px 30px 0"><p style="font-family:Georgia,serif;font-size:16px;color:#1E3A5F;margin:0 0 6px"><strong>{{GREETING}} {{GUEST_NAME}},</strong></p><p style="font-family:Arial,sans-serif;font-size:13px;color:#555;line-height:1.8;margin:0">{{INTRO}}</p></td></tr><tr><td style="padding:0 30px"><table width="100%" cellpadding="0" cellspacing="0" style="background:linear-gradient(135deg,#0F2540,#1E3A5F);border-radius:8px;margin:20px 0;border:1px solid rgba(200,168,64,0.25)"><tr><td style="padding:14px 20px;text-align:center"><div style="color:#C8A840;font-family:Arial,sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;margin-bottom:6px">{{LBL_REF}}</div><div style="color:#fff;font-family:Arial,sans-serif;font-size:20px;font-weight:700;letter-spacing:5px">{{REF}}</div></td></tr></table></td></tr><tr><td style="padding:0 30px 28px"><div style="font-family:Arial,sans-serif;font-size:9px;font-weight:700;color:#C8A840;letter-spacing:3px;text-transform:uppercase;padding-bottom:6px;border-bottom:1px solid #E8D5B0;margin:20px 0 2px">{{LBL_YOUR_INFO}}</div><table width="100%" cellpadding="0" cellspacing="0"><tr style="border-bottom:1px solid #F5F0E8;"><td style="padding:8px 0;color:#999;font-size:12px;font-family:Arial,sans-serif;width:50%">{{LBL_NAME}}</td><td style="padding:8px 0;color:#1A1A1A;font-weight:600;font-size:13px;font-family:Arial,sans-serif">{{GUEST_NAME}}</td></tr><tr style="border-bottom:1px solid #F5F0E8;"><td style="padding:8px 0;color:#999;font-size:12px;font-family:Arial,sans-serif;width:50%">Email</td><td style="padding:8px 0;color:#1A1A1A;font-weight:600;font-size:13px;font-family:Arial,sans-serif">{{GUEST_EMAIL}}</td></tr><tr style="border-bottom:1px solid #F5F0E8;"><td style="padding:8px 0;color:#999;font-size:12px;font-family:Arial,sans-serif;width:50%">{{LBL_PHONE}}</td><td style="padding:8px 0;color:#1A1A1A;font-weight:600;font-size:13px;font-family:Arial,sans-serif">{{GUEST_PHONE}}</td></tr><tr style=""><td style="padding:8px 0;color:#999;font-size:12px;font-family:Arial,sans-serif;width:50%">{{LBL_GUESTS}}</td><td style="padding:8px 0;color:#1A1A1A;font-weight:600;font-size:13px;font-family:Arial,sans-serif">{{GUESTS}}</td></tr></table><div style="font-family:Arial,sans-serif;font-size:9px;font-weight:700;color:#C8A840;letter-spacing:3px;text-transform:uppercase;padding-bottom:6px;border-bottom:1px solid #E8D5B0;margin:20px 0 2px">{{LBL_STAY}}</div><table width="100%" cellpadding="0" cellspacing="0"><tr style="border-bottom:1px solid #F5F0E8;"><td style="padding:8px 0;color:#999;font-size:12px;font-family:Arial,sans-serif;width:50%">&#128197;&nbsp;{{LBL_ARRIVAL}}</td><td style="padding:8px 0;color:#1A1A1A;font-weight:600;font-size:13px;font-family:Arial,sans-serif;padding-left:8px">{{ARRIVAL}}</td></tr><tr style="border-bottom:1px solid #F5F0E8;"><td style="padding:8px 0;color:#999;font-size:12px;font-family:Arial,sans-serif;width:50%">&#128197;&nbsp;{{LBL_DEPARTURE}}</td><td style="padding:8px 0;color:#1A1A1A;font-weight:600;font-size:13px;font-family:Arial,sans-serif;padding-left:8px">{{DEPARTURE}}</td></tr><tr style=""><td style="padding:8px 0;color:#999;font-size:12px;font-family:Arial,sans-serif;width:50%">&#127769;&nbsp;{{LBL_DURATION}}</td><td style="padding:8px 0;color:#1A1A1A;font-weight:600;font-size:13px;font-family:Arial,sans-serif;padding-left:8px">{{NIGHTS}}</td></tr></table><div style="font-family:Arial,sans-serif;font-size:9px;font-weight:700;color:#C8A840;letter-spacing:3px;text-transform:uppercase;padding-bottom:6px;border-bottom:1px solid #E8D5B0;margin:20px 0 2px">{{LBL_AMOUNTS}}</div><table width="100%" cellpadding="0" cellspacing="0"><tr style="border-bottom:1px solid #F5F0E8;"><td style="padding:8px 0;color:#999;font-size:12px;font-family:Arial,sans-serif;width:50%">{{LBL_STAY_COST}}</td><td style="padding:8px 0;color:#1A1A1A;font-weight:600;font-size:13px;font-family:Arial,sans-serif">{{TOTAL_STAY}}</td></tr><tr style="border-bottom:1px solid #F5F0E8;"><td style="padding:8px 0;color:#999;font-size:12px;font-family:Arial,sans-serif;width:50%">&#128274; {{LBL_DEPOSIT}}</td><td style="padding:8px 0;color:#1A1A1A;font-weight:600;font-size:13px;font-family:Arial,sans-serif">{{DEPOSIT}}</td></tr><tr style="background:#F9F5EE;"><td style="padding:10px 0;color:#1E3A5F;font-weight:800;font-size:14px;font-family:Arial,sans-serif;width:50%">&#128179; TOTAL</td><td style="padding:10px 0;color:#C8A840;font-weight:800;font-size:15px;font-family:Arial,sans-serif">{{GRAND_TOTAL}}</td></tr></table><div style="font-family:Arial,sans-serif;font-size:9px;font-weight:700;color:#C8A840;letter-spacing:3px;text-transform:uppercase;padding-bottom:6px;border-bottom:1px solid #E8D5B0;margin:20px 0 2px">{{LBL_PAYMENT}}</div><div style="background:#F5F8FB;border-left:3px solid #1E3A5F;border-radius:0 6px 6px 0;padding:12px 16px;margin-top:4px"><div style="font-weight:700;color:#1E3A5F;font-family:Arial,sans-serif;font-size:13px;margin-bottom:3px">{{PAY_METHOD}}</div><div style="color:#666;font-family:Arial,sans-serif;font-size:12px;line-height:1.6">{{PAY_INSTR}}</div></div><div style="font-family:Arial,sans-serif;font-size:9px;font-weight:700;color:#C8A840;letter-spacing:3px;text-transform:uppercase;padding-bottom:6px;border-bottom:1px solid #E8D5B0;margin:20px 0 2px">{{LBL_MESSAGE}}</div><div style="background:#F9F9F9;border-radius:6px;padding:10px 14px;margin-top:4px;font-family:Arial,sans-serif;font-size:12px;color:#555;font-style:italic;line-height:1.6;min-height:32px">{{MESSAGE}}</div><div style="background:#FFFBF0;border-left:3px solid #C8A840;border-radius:0 6px 6px 0;padding:12px 16px;margin-top:20px;font-family:Arial,sans-serif;font-size:12px;color:#666;line-height:1.8">&#128274; {{DEP_NOTE}}</div><div style="text-align:center;padding:24px 0 16px;border-top:1px solid #F0EBE0;margin-top:22px"><div style="font-family:Georgia,serif;font-size:15px;font-weight:700;color:#1E3A5F;margin-bottom:5px">{{CLOSING_MAIN}}</div><div style="font-family:Arial,sans-serif;font-size:12px;color:#999">{{CLOSING_SUB}}</div></div></td></tr><tr><td><table width="100%" cellpadding="0" cellspacing="0" style="background:#0F2540;border-radius:0 0 10px 10px;border-top:2px solid #C8A840"><tr><td style="padding:16px 30px;text-align:center"><div style="font-family:Georgia,serif;font-size:12px;font-weight:700;color:#C8A840;letter-spacing:2px;margin-bottom:4px">CASA GUARDAMAR</div><a href="mailto:casaguardamarxp@gmail.com" style="color:#8EB4D0;text-decoration:none;font-family:Arial,sans-serif;font-size:11px">casaguardamarxp@gmail.com</a><div style="color:rgba(255,255,255,0.35);font-family:Arial,sans-serif;font-size:10px;margin-top:3px">Guardamar del Segura, 03140, Alicante, Espa&ntilde;a</div></td></tr></table></td></tr></table></td></tr></table></body></html>`;
 
 function _pl(m, fr) {
-  if (m==='card')     return fr ? 'Carte bancaire (via PayPal)' : 'Credit card (via PayPal)';
+  if (m==='card')     return L('Carte bancaire (SumUp)', 'Bank card (SumUp)', 'Tarjeta bancaria (SumUp)');
   if (m==='paypal')   return 'PayPal';
-  if (m==='transfer') return fr ? 'Virement bancaire' : 'Bank transfer';
-  if (m==='cash')     return fr ? 'Esp\u00e8ces \u00e0 l\'arriv\u00e9e' : 'Cash on arrival';
+  if (m==='transfer') return L('Virement bancaire', 'Bank transfer', 'Transferencia bancaria');
+  if (m==='cash')     return L('Esp\u00e8ces \u00e0 l\'arriv\u00e9e', 'Cash on arrival', 'Efectivo a la llegada');
   return m;
 }
 
 function _pi(m, fr) {
-  if (m==='transfer') return fr
-    ? 'Merci d\'effectuer votre virement sous 48h en indiquant votre r\u00e9f\u00e9rence. Coordonn\u00e9es bancaires par retour email.'
-    : 'Please complete your bank transfer within 48h quoting your booking reference. Bank details will follow.';
-  if (m==='cash') return fr
-    ? 'Le r\u00e8glement s\'effectue \u00e0 votre arriv\u00e9e directement aupr\u00e8s du propri\u00e9taire.'
-    : 'Payment is due on arrival directly to the owner.';
-  return fr
-    ? 'Si votre paiement n\'est pas encore finalis\u00e9, merci de le compl\u00e9ter dans les 24h.'
-    : 'If your payment is not yet finalised, please complete it within 24 hours.';
+  if (m==='transfer') return L(
+    'Merci d\'effectuer votre virement sous 48h en indiquant votre r\u00e9f\u00e9rence. Coordonn\u00e9es bancaires par retour email.',
+    'Please complete your bank transfer within 48h quoting your booking reference. Bank details will follow.',
+    'Realice su transferencia en 48h indicando su referencia. Los datos bancarios le llegar\u00e1n por email.');
+  if (m==='cash') return L(
+    'Le r\u00e8glement s\'effectue \u00e0 votre arriv\u00e9e directement aupr\u00e8s du propri\u00e9taire.',
+    'Payment is due on arrival directly to the owner.',
+    'El pago se realiza a su llegada directamente al propietario.');
+  return L(
+    'Si votre paiement n\'est pas encore finalis\u00e9, merci de le compl\u00e9ter dans les 24h.',
+    'If your payment is not yet finalised, please complete it within 24 hours.',
+    'Si su pago a\u00fan no est\u00e1 finalizado, compl\u00e9telo en las pr\u00f3ximas 24 horas.');
 }
 
 function _fill(tpl, vars) {
@@ -2692,7 +2863,7 @@ function _fill(tpl, vars) {
 function sendBookingEmail(d) {
   if (!window.emailjs && _apiBase !== API_RELAY) { console.error('EmailJS non disponible'); return; }
   var fr = (typeof currentLang !== 'undefined' && currentLang === 'fr');
-  var ns = String(d.nights) + (fr ? (d.nights>1?' nuits':' nuit') : (d.nights>1?' nights':' night'));
+  var ns = String(d.nights) + L(d.nights>1?' nuits':' nuit', d.nights>1?' nights':' night', d.nights>1?' noches':' noche');
   var pl = _pl(d.payMethod, fr);
   var pi = _pi(d.payMethod, fr);
 
@@ -2710,35 +2881,35 @@ function sendBookingEmail(d) {
     GRAND_TOTAL  : d.grandTotal,
     PAY_METHOD   : pl,
     PAY_INSTR    : pi,
-    LBL_REF      : fr ? 'R\u00e9f\u00e9rence' : 'Booking reference',
-    LBL_GUEST    : fr ? 'Client' : 'Guest',
-    LBL_NAME     : fr ? 'Nom' : 'Name',
-    LBL_PHONE    : fr ? 'T\u00e9l\u00e9phone' : 'Phone',
-    LBL_STAY     : fr ? 'S\u00e9jour' : 'Stay',
-    LBL_ARRIVAL  : fr ? 'Arriv\u00e9e' : 'Arrival',
-    LBL_DEPARTURE: fr ? 'D\u00e9part' : 'Departure',
-    LBL_DURATION : fr ? 'Dur\u00e9e' : 'Duration',
-    LBL_AMOUNTS  : fr ? 'Montants' : 'Amounts',
-    LBL_STAY_COST: fr ? 'Co\u00fbt du s\u00e9jour' : 'Stay cost',
-    LBL_DEPOSIT  : fr ? 'Caution (remboursable)' : 'Deposit (refundable)',
-    LBL_GUESTS   : fr ? 'Voyageurs' : 'Guests',
-    LBL_YOUR_INFO: fr ? 'Vos informations' : 'Your details',
-    LBL_PAYMENT  : fr ? 'Paiement' : 'Payment',
+    LBL_REF      : L('R\u00e9f\u00e9rence', 'Booking reference', 'Referencia'),
+    LBL_GUEST    : L('Client', 'Guest', 'Cliente'),
+    LBL_NAME     : L('Nom', 'Name', 'Nombre'),
+    LBL_PHONE    : L('T\u00e9l\u00e9phone', 'Phone', 'Tel\u00e9fono'),
+    LBL_STAY     : L('S\u00e9jour', 'Stay', 'Estancia'),
+    LBL_ARRIVAL  : L('Arriv\u00e9e', 'Arrival', 'Llegada'),
+    LBL_DEPARTURE: L('D\u00e9part', 'Departure', 'Salida'),
+    LBL_DURATION : L('Dur\u00e9e', 'Duration', 'Duraci\u00f3n'),
+    LBL_AMOUNTS  : L('Montants', 'Amounts', 'Importes'),
+    LBL_STAY_COST: L('Co\u00fbt du s\u00e9jour', 'Stay cost', 'Coste de la estancia'),
+    LBL_DEPOSIT  : L('Caution (remboursable)', 'Deposit (refundable)', 'Fianza (reembolsable)'),
+    LBL_GUESTS   : L('Voyageurs', 'Guests', 'Viajeros'),
+    LBL_YOUR_INFO: L('Vos informations', 'Your details', 'Sus datos'),
+    LBL_PAYMENT  : L('Paiement', 'Payment', 'Pago'),
     LBL_MESSAGE  : 'Message',
-    MESSAGE      : (d.message && d.message !== '-') ? d.message : (fr ? 'Aucun message' : 'No message')
+    MESSAGE      : (d.message && d.message !== '-') ? d.message : L('Aucun message', 'No message', 'Sin mensaje')
   };
 
   // Email 1 - proprietaire
   var hv = Object.assign({}, cv, {
-    BADGE  : fr ? 'Nouvelle r\u00e9servation' : 'New booking',
-    MESSAGE: (d.message && d.message !== '-') ? d.message : (fr ? 'Aucun message' : 'No message'),
-    NOTE   : fr ? 'R\u00e9pondre \u00e0 cet email contacte directement le client.' : 'Reply to this email to contact the guest directly.'
+    BADGE  : L('Nouvelle r\u00e9servation', 'New booking', 'Nueva reserva'),
+    MESSAGE: (d.message && d.message !== '-') ? d.message : L('Aucun message', 'No message', 'Sin mensaje'),
+    NOTE   : L('R\u00e9pondre \u00e0 cet email contacte directement le client.', 'Reply to this email to contact the guest directly.', 'Responder a este email contacta directamente con el cliente.')
   });
   sendMail(_EJS_SVC, _TPL_HOST, {
     to_email    : _HOST_EMAIL,
     reply_to    : d.guestEmail,
     from_name   : 'Casa Guardamar',
-    subject     : (fr ? 'R\u00e9servation \u2014 ' : 'Booking \u2014 ') + d.ref,
+    subject     : L('R\u00e9servation \u2014 ', 'Booking \u2014 ', 'Reserva \u2014 ') + d.ref,
     message_body: _fill(_HOST_TPL, hv)
   }).then(function() { console.log('\u2705 Email propri\u00e9taire OK'); })
     .catch(function(e){ console.error('\u274c proprietaire:', JSON.stringify(e)); });
@@ -2746,29 +2917,31 @@ function sendBookingEmail(d) {
   // Email 2 - client
   if (d.guestEmail && d.guestEmail.indexOf('@') > 0) {
     var gv = Object.assign({}, cv, {
-      BADGE       : fr ? 'Confirmation de r\u00e9servation' : 'Booking confirmation',
-      GREETING    : fr ? 'Bonjour' : 'Dear',
-      INTRO       : fr
-        ? 'Votre demande de r\u00e9servation a bien \u00e9t\u00e9 re\u00e7ue. Voici le r\u00e9capitulatif de votre s\u00e9jour \u00e0 Casa Guardamar.'
-        : 'Your booking request has been received. Here is the summary of your stay at Casa Guardamar.',
-      DEP_NOTE    : fr
-        ? 'La caution de ' + d.deposit + ' est int\u00e9gralement rembours\u00e9e sous 48h apr\u00e8s votre d\u00e9part, si aucun dommage n\'est constat\u00e9.'
-        : 'The ' + d.deposit + ' deposit is fully refunded within 48h after check-out, if no damage is found.',
-      CLOSING_MAIN: fr ? '\u00c0 tr\u00e8s bient\u00f4t \u00e0 Guardamar del Segura\u00a0! \uD83C\uDF0A\u2600\uFE0F' : 'Looking forward to welcoming you! \uD83C\uDF0A\u2600\uFE0F',
-      CLOSING_SUB : fr ? 'Pour toute question, r\u00e9pondez directement \u00e0 cet email.' : 'For any questions, simply reply to this email.'
+      BADGE       : L('Confirmation de r\u00e9servation', 'Booking confirmation', 'Confirmaci\u00f3n de reserva'),
+      GREETING    : L('Bonjour', 'Dear', 'Hola'),
+      INTRO       : L(
+        'Votre demande de r\u00e9servation a bien \u00e9t\u00e9 re\u00e7ue. Voici le r\u00e9capitulatif de votre s\u00e9jour \u00e0 Casa Guardamar.',
+        'Your booking request has been received. Here is the summary of your stay at Casa Guardamar.',
+        'Hemos recibido su solicitud de reserva. Aqu\u00ed tiene el resumen de su estancia en Casa Guardamar.'),
+      DEP_NOTE    : L(
+        'La caution de ' + d.deposit + ' est int\u00e9gralement rembours\u00e9e sous 48h apr\u00e8s votre d\u00e9part, si aucun dommage n\'est constat\u00e9.',
+        'The ' + d.deposit + ' deposit is fully refunded within 48h after check-out, if no damage is found.',
+        'La fianza de ' + d.deposit + ' se devuelve \u00edntegramente en 48h tras su salida, si no se constata ning\u00fan da\u00f1o.'),
+      CLOSING_MAIN: L('\u00c0 tr\u00e8s bient\u00f4t \u00e0 Guardamar del Segura\u00a0! \uD83C\uDF0A\u2600\uFE0F', 'Looking forward to welcoming you! \uD83C\uDF0A\u2600\uFE0F', '\u00a1Hasta muy pronto en Guardamar del Segura! \uD83C\uDF0A\u2600\uFE0F'),
+      CLOSING_SUB : L('Pour toute question, r\u00e9pondez directement \u00e0 cet email.', 'For any questions, simply reply to this email.', 'Para cualquier pregunta, responda directamente a este email.')
     });
     sendMail(_EJS_SVC, _TPL_GUEST, {
       to_email    : d.guestEmail,
       reply_to    : _HOST_EMAIL,
       from_name   : 'Casa Guardamar',
-      subject     : (fr ? 'Confirmation \u2014 ' : 'Booking confirmation \u2014 ') + d.ref,
+      subject     : L('Confirmation \u2014 ', 'Booking confirmation \u2014 ', 'Confirmaci\u00f3n \u2014 ') + d.ref,
       message_body: _fill(_GUEST_TPL, gv)
     }).then(function() { console.log('\u2705 Email client OK'); })
       .catch(function(e){ console.error('\u274c client:', JSON.stringify(e)); });
   }
 
   if (typeof showToast === 'function')
-    showToast(fr ? '\u2705 Emails envoy\u00e9s' : '\u2705 Emails sent');
+    showToast(L('\u2705 Emails envoy\u00e9s', '\u2705 Emails sent', '\u2705 Emails enviados'));
 }
 
 
@@ -2819,7 +2992,7 @@ window.addEventListener('DOMContentLoaded', () => {
     const val = input.value;
     if (!val || val < todayStr) {
       input.value = '';
-      showToast(currentLang==='fr' ? '⚠️ Choisissez une date à partir d\'aujourd\'hui' : '⚠️ Please select today or a future date');
+      showToast(L('⚠️ Choisissez une date à partir d\'aujourd\'hui', '⚠️ Please select today or a future date', '⚠️ Elija una fecha a partir de hoy'));
       return;
     }
     if (isDayBooked(val)) {
@@ -2848,9 +3021,9 @@ window.addEventListener('DOMContentLoaded', () => {
     const minDep = qDep ? qDep.min : todayStr;
     if (!input.value || input.value <= arrVal || input.value < minDep) {
       input.value = '';
-      showToast(currentLang==='fr'
-        ? '⚠️ Le départ doit être au minimum le lendemain de l\'arrivée'
-        : '⚠️ Departure must be at least the day after arrival');
+      showToast(L('⚠️ Le départ doit être au minimum le lendemain de l\'arrivée',
+                  '⚠️ Departure must be at least the day after arrival',
+                  '⚠️ La salida debe ser como mínimo el día siguiente a la llegada'));
       return;
     }
     if (firstBookedNight(arrVal, input.value)) {
@@ -2979,6 +3152,7 @@ function _updatePhonePlaceholder() {
       <div class="lang-switcher">
         <button class="lang-btn active" onclick="setLang('en')" id="btn-en">EN</button>
         <button class="lang-btn" onclick="setLang('fr')" id="btn-fr">FR</button>
+        <button class="lang-btn" onclick="setLang('es')" id="btn-es">ES</button>
       </div>
       <button class="nav-hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
         <span></span><span></span><span></span>
@@ -3040,12 +3214,12 @@ function _updatePhonePlaceholder() {
   <div class="quick-bar-item">
     <label data-i18n="qb_guests">Guests</label>
     <select id="quickGuests">
-      <option data-i18n-v="1 guest|1 personne">1 guest</option>
-      <option data-i18n-v="2 guests|2 personnes">2 guests</option>
-      <option data-i18n-v="3 guests|3 personnes">3 guests</option>
-      <option data-i18n-v="4 guests|4 personnes">4 guests</option>
-      <option data-i18n-v="5 guests|5 personnes">5 guests</option>
-      <option data-i18n-v="6 guests (4 adults + 2 children max)|6 personnes (4 adultes + 2 enfants max)">6 guests (4 adults + 2 children max)</option>
+      <option data-i18n-v="1 guest|1 personne|1 persona">1 guest</option>
+      <option data-i18n-v="2 guests|2 personnes|2 personas">2 guests</option>
+      <option data-i18n-v="3 guests|3 personnes|3 personas">3 guests</option>
+      <option data-i18n-v="4 guests|4 personnes|4 personas">4 guests</option>
+      <option data-i18n-v="5 guests|5 personnes|5 personas">5 guests</option>
+      <option data-i18n-v="6 guests (4 adults + 2 children max)|6 personnes (4 adultes + 2 enfants max)|6 personas (4 adultos + 2 niños máx.)">6 guests (4 adults + 2 children max)</option>
     </select>
   </div>
   <button class="btn-primary" onclick="scrollToBooking()" data-i18n="qb_search">Search</button>
@@ -3152,49 +3326,49 @@ function _updatePhonePlaceholder() {
       <!-- Photos de la région : Wikimedia Commons (CC) - auto-hébergées, crédits dans photos/region/manifest.json -->
       <!-- Ordre par zone : Guardamar, puis en s'eloignant (Torrevieja, Cabo Roig, Alicante, Mar Menor/La Manga, Cala del Barco, Portman) -->
       <!-- ZONE Guardamar (la plage doree ouvre le carrousel) -->
-      <div class="carousel-slide" data-en="🏖️ Endless golden beach &amp; turquoise waters of Guardamar" data-fr="🏖️ Plage dorée à perte de vue et eaux turquoise de Guardamar">
+      <div class="carousel-slide" data-en="🏖️ Endless golden beach &amp; turquoise waters of Guardamar" data-fr="🏖️ Plage dorée à perte de vue et eaux turquoise de Guardamar" data-es="🏖️ Playa dorada interminable y aguas turquesas de Guardamar">
         <img src="photos/region/plage-aerienne.jpg" alt="🏖️ Endless golden beach and turquoise waters of Guardamar" loading="eager">
       </div>
-      <div class="carousel-slide" data-en="🌊 Guardamar coast seen from the castle" data-fr="🌊 La côte de Guardamar vue du château">
+      <div class="carousel-slide" data-en="🌊 Guardamar coast seen from the castle" data-fr="🌊 La côte de Guardamar vue du château" data-es="🌊 La costa de Guardamar vista desde el castillo">
         <img src="photos/guardamar/guardamar-cote-chateau.jpg" alt="🌊 Guardamar coast seen from the castle" loading="lazy">
       </div>
-      <div class="carousel-slide" data-en="🌿 Dune park boardwalk to the beach, Guardamar" data-fr="🌿 Passerelle du parc des dunes de Guardamar vers la plage">
+      <div class="carousel-slide" data-en="🌿 Dune park boardwalk to the beach, Guardamar" data-fr="🌿 Passerelle du parc des dunes de Guardamar vers la plage" data-es="🌿 Pasarela del parque de las dunas de Guardamar hacia la playa">
         <img src="photos/region/passerelle-dunes-guardamar.jpg" alt="🌿 Dune park boardwalk to the beach, Guardamar" loading="lazy">
       </div>
-      <div class="carousel-slide" data-en="🏖️ Playa Babilonia, steps from the apartment" data-fr="🏖️ Playa Babilonia, à deux pas de l'appartement">
+      <div class="carousel-slide" data-en="🏖️ Playa Babilonia, steps from the apartment" data-fr="🏖️ Playa Babilonia, à deux pas de l'appartement" data-es="🏖️ Playa Babilonia, a dos pasos del apartamento">
         <img src="photos/region/playa-babilonia.jpg" alt="🏖️ Playa Babilonia, steps from the apartment" loading="lazy">
       </div>
-      <div class="carousel-slide" data-en="🌴 Sunny Guardamar beach &amp; promenade" data-fr="🌴 Plage et promenade ensoleillées de Guardamar">
+      <div class="carousel-slide" data-en="🌴 Sunny Guardamar beach &amp; promenade" data-fr="🌴 Plage et promenade ensoleillées de Guardamar" data-es="🌴 Playa y paseo marítimo soleados de Guardamar">
         <img src="photos/region/plage-promenade.jpg" alt="🌴 Sunny Guardamar beach and promenade" loading="lazy">
       </div>
       <!-- ZONE Torrevieja -->
-      <div class="carousel-slide" data-en="🌸 Pink Lagoon of Torrevieja" data-fr="🌸 Lagune rose de Torrevieja">
+      <div class="carousel-slide" data-en="🌸 Pink Lagoon of Torrevieja" data-fr="🌸 Lagune rose de Torrevieja" data-es="🌸 Laguna rosa de Torrevieja">
         <img src="photos/region/torrevieja-laguna-rosa.jpg" alt="🌸 Pink Lagoon of Torrevieja" loading="lazy">
       </div>
       <!-- ZONE Cabo Roig -->
-      <div class="carousel-slide" data-en="🪸 Golden cliffs and clear waters of Cabo Roig" data-fr="🪸 Falaises dorées et eaux claires de Cabo Roig">
+      <div class="carousel-slide" data-en="🪸 Golden cliffs and clear waters of Cabo Roig" data-fr="🪸 Falaises dorées et eaux claires de Cabo Roig" data-es="🪸 Acantilados dorados y aguas claras de Cabo Roig">
         <img src="photos/region/cabo-roig-falaises.jpg" alt="🪸 Golden cliffs and clear waters of Cabo Roig" loading="lazy">
       </div>
       <!-- ZONE Alicante -->
-      <div class="carousel-slide" data-en="🏰 Alicante &amp; its marina from Santa Bárbara Castle" data-fr="🏰 Alicante et son port depuis le château Santa Bárbara">
+      <div class="carousel-slide" data-en="🏰 Alicante &amp; its marina from Santa Bárbara Castle" data-fr="🏰 Alicante et son port depuis le château Santa Bárbara" data-es="🏰 Alicante y su puerto desde el castillo de Santa Bárbara">
         <img src="photos/region/alicante-chateau-port.jpg" alt="🏰 Alicante and its marina from Santa Bárbara Castle" loading="lazy">
       </div>
       <!-- ZONE Mar Menor / La Manga -->
-      <div class="carousel-slide" data-en="🏖️ La Manga and the Mar Menor from above" data-fr="🏖️ La Manga et le Mar Menor vus du ciel">
+      <div class="carousel-slide" data-en="🏖️ La Manga and the Mar Menor from above" data-fr="🏖️ La Manga et le Mar Menor vus du ciel" data-es="🏖️ La Manga y el Mar Menor desde el aire">
         <img src="photos/region/mar-menor-aerien.jpg" alt="🏖️ La Manga and the Mar Menor from above" loading="lazy">
       </div>
-      <div class="carousel-slide" data-en="🌅 The La Manga lagoon at sunset" data-fr="🌅 Le lagon de La Manga au coucher de soleil">
+      <div class="carousel-slide" data-en="🌅 The La Manga lagoon at sunset" data-fr="🌅 Le lagon de La Manga au coucher de soleil" data-es="🌅 La laguna de La Manga al atardecer">
         <img src="photos/region/la-manga-lagon.jpg" alt="🌅 The La Manga lagoon at sunset" loading="lazy">
       </div>
       <!-- ZONE Cala del Barco (La Manga Club) -->
-      <div class="carousel-slide" data-en="⛵ Hidden cove of Cala del Barco" data-fr="⛵ Crique secrète de la Cala del Barco">
+      <div class="carousel-slide" data-en="⛵ Hidden cove of Cala del Barco" data-fr="⛵ Crique secrète de la Cala del Barco" data-es="⛵ Cala escondida de Cala del Barco">
         <img src="photos/region/cala-del-barco.jpg" alt="⛵ Hidden cove of Cala del Barco" loading="lazy">
       </div>
       <!-- ZONE Portman -->
-      <div class="carousel-slide" data-en="🌴 Palm-lined promenade, Bay of Portmán" data-fr="🌴 Promenade bordée de palmiers, Baie de Portmán">
+      <div class="carousel-slide" data-en="🌴 Palm-lined promenade, Bay of Portmán" data-fr="🌴 Promenade bordée de palmiers, Baie de Portmán" data-es="🌴 Paseo bordeado de palmeras, bahía de Portmán">
         <img src="photos/region/cote-palmiers.jpg" alt="🌴 Palm-lined promenade, Bay of Portmán" loading="lazy">
       </div>
-      <div class="carousel-slide" data-en="🏖️ Playa del Lastre, Portmán" data-fr="🏖️ Playa del Lastre, Portmán">
+      <div class="carousel-slide" data-en="🏖️ Playa del Lastre, Portmán" data-fr="🏖️ Playa del Lastre, Portmán" data-es="🏖️ Playa del Lastre, Portmán">
         <img src="photos/region/playa-del-lastre.jpg" alt="🏖️ Playa del Lastre, Portmán" loading="lazy">
       </div>
     </div>
@@ -3428,12 +3602,12 @@ function _updatePhonePlaceholder() {
       <div class="form-group" style="margin-bottom:0.8rem">
         <label data-i18n="bf_guests">Guests</label>
         <select id="guestsSelect">
-          <option value="1" data-i18n-v="1 guest|1 personne">1 guest</option>
-          <option value="2" selected data-i18n-v="2 guests|2 personnes">2 guests</option>
-          <option value="3" data-i18n-v="3 guests|3 personnes">3 guests</option>
-          <option value="4" data-i18n-v="4 guests|4 personnes">4 guests</option>
-          <option value="5" data-i18n-v="5 guests|5 personnes">5 guests</option>
-          <option value="6" data-i18n-v="6 guests max (4 adults + 2 children)|6 max (4 adultes + 2 enfants)">6 guests max (4 adults + 2 children)</option>
+          <option value="1" data-i18n-v="1 guest|1 personne|1 persona">1 guest</option>
+          <option value="2" selected data-i18n-v="2 guests|2 personnes|2 personas">2 guests</option>
+          <option value="3" data-i18n-v="3 guests|3 personnes|3 personas">3 guests</option>
+          <option value="4" data-i18n-v="4 guests|4 personnes|4 personas">4 guests</option>
+          <option value="5" data-i18n-v="5 guests|5 personnes|5 personas">5 guests</option>
+          <option value="6" data-i18n-v="6 guests max (4 adults + 2 children)|6 max (4 adultes + 2 enfants)|6 máx. (4 adultos + 2 niños)">6 guests max (4 adults + 2 children)</option>
         </select>
       </div>
       <div class="price-breakdown" id="priceBreakdown" style="display:none">
@@ -3838,6 +4012,23 @@ const LEGAL_TEXT = {
 <p style="margin-top:1rem"><strong>Your rights (GDPR):</strong> Right of access, rectification and deletion. Contact us via WhatsApp.</p>
 <p style="margin-top:1rem"><strong>Security:</strong> Reasonable technical measures to protect your data.</p>
 <p style="margin-top:1rem"><strong>Cookies:</strong> No advertising cookies. Strictly necessary functional cookies only.</p>`
+  },
+  es: {
+    legal_title: "Aviso legal",
+    legal_body: `<p><strong>Editor del sitio:</strong> Particular propietario · Casa Guardamar</p>
+<p><strong>Dirección:</strong> Guardamar del Segura, 03140, Provincia de Alicante, España</p>
+<p><strong>Contacto:</strong> A través del formulario de contacto o de WhatsApp disponibles en este sitio.</p>
+<p style="margin-top:1rem"><strong>Alojamiento web:</strong> Este sitio está alojado por un proveedor externo, no responsable del contenido editorial.</p>
+<p style="margin-top:1rem"><strong>Propiedad intelectual:</strong> Todo el contenido (textos, imágenes, diseño) es propiedad del editor. Queda prohibida su reproducción sin autorización.</p>
+<p style="margin-top:1rem"><strong>Responsabilidad:</strong> Las tarifas y la disponibilidad son orientativas y pueden cambiar.</p>
+<p style="margin-top:1rem"><strong>Cookies:</strong> Este sitio no utiliza cookies de seguimiento ni publicitarias.</p>`,
+    privacy_title: "Política de privacidad",
+    privacy_body: `<p><strong>Datos recogidos:</strong> Al realizar una solicitud de reserva, recogemos su nombre, apellidos, email, teléfono y fechas deseadas, utilizados únicamente para tramitar su solicitud.</p>
+<p style="margin-top:1rem"><strong>Uso:</strong> Sus datos no se venden ni se ceden a terceros.</p>
+<p style="margin-top:1rem"><strong>Conservación:</strong> Sus datos se eliminan en un plazo máximo de 12 meses.</p>
+<p style="margin-top:1rem"><strong>Sus derechos (RGPD):</strong> Derecho de acceso, rectificación y supresión. Contacte con nosotros por WhatsApp.</p>
+<p style="margin-top:1rem"><strong>Seguridad:</strong> Medidas técnicas razonables para proteger sus datos.</p>
+<p style="margin-top:1rem"><strong>Cookies:</strong> Sin cookies publicitarias. Solo cookies funcionales estrictamente necesarias.</p>`
   }
 };
 function openLegalModal() {
