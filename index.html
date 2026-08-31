@@ -1583,9 +1583,52 @@ function init() {
 // Recupere les dates reellement indisponibles cote serveur et les fusionne
 // avec le blocage manuel deja present. Silencieux en cas d echec : le
 // calendrier continue de fonctionner avec les dates embarquees.
+// ── Acces a l API : en direct, ou par le relais si le reseau coupe Cloudflare ─
+// Certains operateurs (Espagne) coupent les adresses Cloudflare. Le premier
+// appel tente le direct pendant 4 s ; s il echoue, la session bascule sur le
+// relais hors Cloudflare et n y revient plus. Le visiteur ne voit rien.
+var API_DIRECT = 'https://casa-guardamar.pages.dev';
+var API_RELAY  = 'https://casaguardamar.deno.dev';
+var _apiBase = null;
+
+function _fetchTimeout(url, opts, ms) {
+  var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  var o = {};
+  for (var k in (opts || {})) o[k] = opts[k];
+  if (ctrl) o.signal = ctrl.signal;
+  var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, ms) : null;
+  return fetch(url, o).then(
+    function (r) { if (timer) clearTimeout(timer); return r; },
+    function (e) { if (timer) clearTimeout(timer); throw e; });
+}
+
+function _probeApi() {
+  if (_apiBase) return Promise.resolve(_apiBase);
+  return _fetchTimeout(API_DIRECT + '/api/availability', { cache: 'no-store' }, 4000)
+    .then(function (r) { if (!r.ok) throw new Error('direct_' + r.status); _apiBase = API_DIRECT; return _apiBase; })
+    .catch(function () {
+      return _fetchTimeout(API_RELAY + '/api/availability', { cache: 'no-store' }, 15000)
+        .then(function (r) { if (!r.ok) throw new Error('relay_' + r.status); _apiBase = API_RELAY; return _apiBase; });
+    });
+}
+
+// Un POST n est jamais tente deux fois : on sonde d abord avec un GET anodin,
+// sinon un checkout cree deux fois poserait deux options sur les dates.
+function apiFetch(path, opts) {
+  return _probeApi().then(function (base) {
+    return _fetchTimeout(base + path, opts, 15000);
+  });
+}
+
+// Les emails partent par le meme chemin que l API : api.emailjs.com est aussi
+// derriere Cloudflare, donc coupe la ou l API l est.
+function emailOrigin() {
+  return (_apiBase === API_RELAY) ? API_RELAY : 'https://api.emailjs.com';
+}
+
 function refreshAvailability() {
   try {
-    fetch('/api/availability', { cache: 'no-store' })
+    apiFetch('/api/availability', { cache: 'no-store' })
       .then(function(r) { return r.ok ? r.json() : null; })
       .then(function(d) {
         if (!d || !Array.isArray(d.blocked)) return;
@@ -2003,7 +2046,7 @@ function openSumupTotal() {
     });
   }
 
-  fetch('/api/checkout', {
+  apiFetch('/api/checkout', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload)
@@ -2063,7 +2106,7 @@ function startPaymentWatch(ref) {
   _watchTimer = setInterval(function () {
     essais++;
     if (essais > 150) { stopPaymentWatch(); return; }   // 10 minutes
-    fetch('/api/status?ref=' + encodeURIComponent(ref), { cache: 'no-store' })
+    apiFetch('/api/status?ref=' + encodeURIComponent(ref), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         if (!d || !d.paid) return;
@@ -2088,7 +2131,7 @@ function handlePaymentReturn() {
     var ref = p.get('ref') || '';
     if (!/^CGM-\d{6}$/.test(ref)) return;
     history.replaceState({}, '', location.pathname);
-    fetch('/api/status?ref=' + encodeURIComponent(ref), { cache: 'no-store' })
+    apiFetch('/api/status?ref=' + encodeURIComponent(ref), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         showToast(d && d.paid
@@ -2610,6 +2653,7 @@ function _fill(tpl, vars) {
 
 function sendBookingEmail(d) {
   if (!window.emailjs) { console.error('EmailJS non disponible'); return; }
+  try { window.emailjs.init({ publicKey: 'l6rIFLZ3kr7aGWuUd', origin: emailOrigin() }); } catch (e) {}
   var fr = (typeof currentLang !== 'undefined' && currentLang === 'fr');
   var ns = String(d.nights) + (fr ? (d.nights>1?' nuits':' nuit') : (d.nights>1?' nights':' night'));
   var pl = _pl(d.payMethod, fr);
@@ -2884,7 +2928,7 @@ function _updatePhonePlaceholder() {
 
 
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="vendor/emailjs.min.js"></script>
   </head>
 <body>
 
