@@ -1602,28 +1602,66 @@ function _fetchTimeout(url, opts, ms) {
     function (e) { if (timer) clearTimeout(timer); throw e; });
 }
 
+// Une reponse n est valable que si elle contient la liste des dates : un
+// relais absent ou une API en panne ne doivent pas etre retenus pour la
+// session, quel que soit le code HTTP qu ils renvoient.
+function _validAvail(r) {
+  return r.json().then(function (d) {
+    if (!d || !Array.isArray(d.blocked)) throw new Error('bad_response');
+    return true;
+  });
+}
+
 function _probeApi() {
   if (_apiBase) return Promise.resolve(_apiBase);
   return _fetchTimeout(API_DIRECT + '/api/availability', { cache: 'no-store' }, 4000)
-    .then(function (r) { if (!r.ok) throw new Error('direct_' + r.status); _apiBase = API_DIRECT; return _apiBase; })
+    .then(_validAvail)
+    .then(function () { _apiBase = API_DIRECT; return _apiBase; })
     .catch(function () {
-      return _fetchTimeout(API_RELAY + '/api/availability', { cache: 'no-store' }, 15000)
-        .then(function (r) { if (!r.ok) throw new Error('relay_' + r.status); _apiBase = API_RELAY; return _apiBase; });
+      if (!API_RELAY) throw new Error('no_relay');
+      return _fetchTimeout(_relayUrl('/api/availability'), { cache: 'no-store' }, 20000)
+        .then(_validAvail)
+        .then(function () { _apiBase = API_RELAY; return _apiBase; });
     });
+}
+
+// Adresse sur le relais : la page indique d ou elle vient, pour que le
+// serveur y renvoie le client apres paiement.
+function _relayUrl(path) {
+  return API_RELAY + path + (path.indexOf('?') === -1 ? '?' : '&') + '_o=' + encodeURIComponent(location.origin);
 }
 
 // Un POST n est jamais tente deux fois : on sonde d abord avec un GET anodin,
 // sinon un checkout cree deux fois poserait deux options sur les dates.
+// Par le relais, un POST part en texte brut : requete "simple" pour le
+// navigateur, sans verification prealable, que tout relais sait servir.
 function apiFetch(path, opts) {
   return _probeApi().then(function (base) {
-    return _fetchTimeout(base + path, opts, 15000);
+    if (base !== API_RELAY) return _fetchTimeout(base + path, opts, 15000);
+    var o = {};
+    for (var k in (opts || {})) o[k] = opts[k];
+    if (o.method === 'POST') o.headers = { 'Content-Type': 'text/plain' };
+    return _fetchTimeout(_relayUrl(path), o, 20000);
   });
 }
 
 // Les emails partent par le meme chemin que l API : api.emailjs.com est aussi
-// derriere Cloudflare, donc coupe la ou l API l est.
-function emailOrigin() {
-  return (_apiBase === API_RELAY) ? API_RELAY : 'https://api.emailjs.com';
+// derriere Cloudflare, donc coupe la ou l API l est. En direct, le SDK EmailJS
+// fait le travail ; par le relais, on appelle l API EmailJS nous-memes, qui
+// repond "OK" en texte quand l email est parti.
+function sendMail(service, template, params) {
+  if (_apiBase !== API_RELAY) return window.emailjs.send(service, template, params);
+  return _fetchTimeout(_relayUrl('/api/v1.0/email/send'), {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify({ lib_version: '4.4.1', user_id: 'l6rIFLZ3kr7aGWuUd',
+      service_id: service, template_id: template, template_params: params })
+  }, 20000).then(function (r) {
+    return r.text().then(function (t) {
+      if (!r.ok || String(t).trim() !== 'OK') throw new Error(t || ('emailjs_' + r.status));
+      return { status: 200, text: 'OK' };
+    });
+  });
 }
 
 function refreshAvailability() {
@@ -2652,8 +2690,7 @@ function _fill(tpl, vars) {
 }
 
 function sendBookingEmail(d) {
-  if (!window.emailjs) { console.error('EmailJS non disponible'); return; }
-  try { window.emailjs.init({ publicKey: 'l6rIFLZ3kr7aGWuUd', origin: emailOrigin() }); } catch (e) {}
+  if (!window.emailjs && _apiBase !== API_RELAY) { console.error('EmailJS non disponible'); return; }
   var fr = (typeof currentLang !== 'undefined' && currentLang === 'fr');
   var ns = String(d.nights) + (fr ? (d.nights>1?' nuits':' nuit') : (d.nights>1?' nights':' night'));
   var pl = _pl(d.payMethod, fr);
@@ -2697,7 +2734,7 @@ function sendBookingEmail(d) {
     MESSAGE: (d.message && d.message !== '-') ? d.message : (fr ? 'Aucun message' : 'No message'),
     NOTE   : fr ? 'R\u00e9pondre \u00e0 cet email contacte directement le client.' : 'Reply to this email to contact the guest directly.'
   });
-  window.emailjs.send(_EJS_SVC, _TPL_HOST, {
+  sendMail(_EJS_SVC, _TPL_HOST, {
     to_email    : _HOST_EMAIL,
     reply_to    : d.guestEmail,
     from_name   : 'Casa Guardamar',
@@ -2720,7 +2757,7 @@ function sendBookingEmail(d) {
       CLOSING_MAIN: fr ? '\u00c0 tr\u00e8s bient\u00f4t \u00e0 Guardamar del Segura\u00a0! \uD83C\uDF0A\u2600\uFE0F' : 'Looking forward to welcoming you! \uD83C\uDF0A\u2600\uFE0F',
       CLOSING_SUB : fr ? 'Pour toute question, r\u00e9pondez directement \u00e0 cet email.' : 'For any questions, simply reply to this email.'
     });
-    window.emailjs.send(_EJS_SVC, _TPL_GUEST, {
+    sendMail(_EJS_SVC, _TPL_GUEST, {
       to_email    : d.guestEmail,
       reply_to    : _HOST_EMAIL,
       from_name   : 'Casa Guardamar',
