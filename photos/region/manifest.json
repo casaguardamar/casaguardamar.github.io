@@ -1,0 +1,99 @@
+[
+  {
+    "file": "plage-aerienne.jpg",
+    "place": "Guardamar",
+    "caption_en": "🏖️ Endless golden beach & turquoise waters of Guardamar",
+    "caption_fr": "🏖️ Plage dorée à perte de vue et eaux turquoise de Guardamar",
+    "source": "Photo fournie par le propriétaire"
+  },
+  {
+    "file": "../guardamar/guardamar-cote-chateau.jpg",
+    "place": "Guardamar del Segura",
+    "caption_en": "🌊 Guardamar coast seen from the castle",
+    "caption_fr": "🌊 La côte de Guardamar vue du château",
+    "note": "Image hébergée dans photos/guardamar/"
+  },
+  {
+    "file": "passerelle-dunes-guardamar.jpg",
+    "place": "Parc des dunes de Guardamar",
+    "caption_en": "🌿 Dune park boardwalk to the beach, Guardamar",
+    "caption_fr": "🌿 Passerelle du parc des dunes de Guardamar vers la plage",
+    "source": "Photo fournie par le propriétaire"
+  },
+  {
+    "file": "playa-babilonia.jpg",
+    "place": "Playa Babilonia, Guardamar",
+    "caption_en": "🏖️ Playa Babilonia, steps from the apartment",
+    "caption_fr": "🏖️ Playa Babilonia, à deux pas de l'appartement",
+    "source": "Photo fournie par le propriétaire"
+  },
+  {
+    "file": "plage-promenade.jpg",
+    "place": "Guardamar",
+    "caption_en": "🌴 Sunny Guardamar beach & promenade",
+    "caption_fr": "🌴 Plage et promenade ensoleillées de Guardamar",
+    "source": "Photo fournie par le propriétaire"
+  },
+  {
+    "file": "torrevieja-laguna-rosa.jpg",
+    "place": "Laguna Rosa de Torrevieja",
+    "caption_en": "🌸 Pink Lagoon of Torrevieja",
+    "caption_fr": "🌸 Lagune rose de Torrevieja",
+    "source_file": "Laguna Salada de Torrevieja - 52451565734.jpg",
+    "author": "Werner Wilmes",
+    "license": "CC BY 2.0"
+  },
+  {
+    "file": "cabo-roig-falaises.jpg",
+    "place": "Cabo Roig (Orihuela Costa)",
+    "caption_en": "🪸 Golden cliffs and clear waters of Cabo Roig",
+    "caption_fr": "🪸 Falaises dorées et eaux claires de Cabo Roig",
+    "source_file": "Mediterranean coastline of Cabo Roig in Orihuela Costa, Orihuela, Alicante, Spain, 2022 January.jpg",
+    "author": "Ximonic (Simo Räsänen)",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "alicante-chateau-port.jpg",
+    "place": "Alicante — château Santa Bárbara & port",
+    "caption_en": "🏰 Alicante & its marina from Santa Bárbara Castle",
+    "caption_fr": "🏰 Alicante et son port depuis le château Santa Bárbara",
+    "source": "Photo fournie par le propriétaire"
+  },
+  {
+    "file": "mar-menor-aerien.jpg",
+    "place": "La Manga / Mar Menor",
+    "caption_en": "🏖️ La Manga and the Mar Menor from above",
+    "caption_fr": "🏖️ La Manga et le Mar Menor vus du ciel",
+    "source": "Photo fournie par le propriétaire"
+  },
+  {
+    "file": "la-manga-lagon.jpg",
+    "place": "La Manga / Mar Menor",
+    "caption_en": "🌅 The La Manga lagoon at sunset",
+    "caption_fr": "🌅 Le lagon de La Manga au coucher de soleil",
+    "source": "Photo fournie par le propriétaire"
+  },
+  {
+    "file": "cala-del-barco.jpg",
+    "place": "Cala del Barco (La Manga Club)",
+    "caption_en": "⛵ Hidden cove of Cala del Barco",
+    "caption_fr": "⛵ Crique secrète de la Cala del Barco",
+    "source_file": "La Cala del Barco.jpg",
+    "author": "Croonenberghs",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "cote-palmiers.jpg",
+    "place": "Baie de Portmán",
+    "caption_en": "🌴 Palm-lined promenade, Bay of Portmán",
+    "caption_fr": "🌴 Promenade bordée de palmiers, Baie de Portmán",
+    "source": "Photo fournie par le propriétaire"
+  },
+  {
+    "file": "playa-del-lastre.jpg",
+    "place": "Playa del Lastre, Portmán",
+    "caption_en": "🏖️ Playa del Lastre, Portmán",
+    "caption_fr": "🏖️ Playa del Lastre, Portmán",
+    "source": "Photo fournie par le propriétaire"
+  }
+]
