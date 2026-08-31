@@ -2230,7 +2230,8 @@ function openSumupTotal() {
     lastName:  ((document.getElementById('m-lname') || {}).value || '').trim(),
     email:     ((document.getElementById('m-email') || {}).value || '').trim(),
     phone:     ((document.getElementById('m-phone-num') || {}).value || '').trim(),
-    message:   ((document.getElementById('m-msg') || {}).value || '').trim()
+    message:   ((document.getElementById('m-msg') || {}).value || '').trim(),
+    lang:      currentLang
   };
 
   function fallback() {
@@ -2313,6 +2314,8 @@ function startPaymentWatch(ref) {
       .then(function (d) {
         if (!d || !d.paid) return;
         stopPaymentWatch();
+        // Confirme par le serveur : c est lui qui envoie les emails.
+        window._serverEmails = true;
         paidStay = true; paidDeposit = true;
         checkBothPaid();
         showToast(L('✅ Paiement confirmé', '✅ Payment confirmed', '✅ Pago confirmado'));
@@ -2879,6 +2882,9 @@ function _fill(tpl, vars) {
 }
 
 function sendBookingEmail(d) {
+  // Paiement carte confirme par le serveur : les emails sont deja partis du
+  // webhook SumUp. Ne pas les envoyer une seconde fois depuis le navigateur.
+  if (window._serverEmails) return;
   if (!window.emailjs && _apiBase !== API_RELAY) { console.error('EmailJS non disponible'); return; }
   var fr = (typeof currentLang !== 'undefined' && currentLang === 'fr');
   var ns = String(d.nights) + L(d.nights>1?' nuits':' nuit', d.nights>1?' nights':' night', d.nights>1?' noches':' noche');
